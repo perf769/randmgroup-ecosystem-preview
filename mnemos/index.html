@@ -4,8 +4,9 @@
     <base href="/randmgroup-ecosystem-preview/">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>RMG 365 | Mnemos 2.0 - AI-направление R&amp;M Group</title>
-    <meta name="description" content="Mnemos 2.0 - формируемое AI-направление R&amp;M Group для приватной работы с контекстом корпоративных процессов на платформе ELMA365.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>R&amp;M Group | Mnemos 2.0 - AI-направление в разработке</title>
+    <meta name="description" content="Mnemos 2.0 - рабочее название разрабатываемого AI-направления R&amp;M Group для сценариев на ELMA365. Показан демонстрационный кейс СКАР; функции и архитектура требуют проверки.">
     <meta name="theme-color" content="#07151d">
     <link rel="icon" href="data:,">
     <style>
@@ -166,7 +167,8 @@ body {
   line-height: 1.5;
 }
 
-body.nav-open {
+body.nav-open,
+body.modal-open {
   overflow: hidden;
 }
 
@@ -412,15 +414,19 @@ h3 {
   left: 0;
   height: 2px;
   background: var(--brand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 220ms ease;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--brand-deep);
 }
 
 .main-nav a:hover::after,
 .main-nav a:focus-visible::after,
 .main-nav a.is-current::after {
-  transform: scaleX(1);
+  opacity: 1;
 }
 
 .main-nav .mobile-contact,
@@ -442,7 +448,7 @@ h3 {
   font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
-  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease;
+  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .header-action {
@@ -451,14 +457,11 @@ h3 {
   color: var(--paper);
 }
 
-.action-arrow,
-.button span:last-child {
-  transition: transform 220ms ease;
-}
-
-.header-action:hover .action-arrow,
-.button:hover span:last-child {
-  transform: translate(3px, -3px);
+.header-action:hover,
+.header-action:focus-visible {
+  border-color: rgba(112, 217, 225, 0.72);
+  background: var(--brand-deep);
+  box-shadow: 0 0 0 3px rgba(112, 217, 225, 0.2);
 }
 
 .button-primary {
@@ -466,9 +469,11 @@ h3 {
   color: var(--paper);
 }
 
-.button-primary:hover {
+.button-primary:hover,
+.button-primary:focus-visible {
+  border-color: rgba(255, 255, 255, 0.46);
   background: var(--brand-deep);
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px rgba(112, 217, 225, 0.2), 0 12px 28px rgba(3, 18, 27, 0.2);
 }
 
 .button-ghost {
@@ -478,14 +483,23 @@ h3 {
   backdrop-filter: blur(10px);
 }
 
-.button-ghost:hover {
+.button-ghost:hover,
+.button-ghost:focus-visible {
   border-color: rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
 }
 
 .button-dark {
   background: var(--ink);
   color: var(--paper);
+}
+
+.button-dark:hover,
+.button-dark:focus-visible {
+  border-color: var(--brand);
+  background: var(--ink-raised);
+  box-shadow: 0 0 0 3px rgba(9, 116, 167, 0.16);
 }
 
 .hero {
@@ -1566,7 +1580,7 @@ h3 {
   overflow: hidden;
   border-right: 1px solid var(--line);
   background: var(--paper);
-  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+  transition: background 220ms ease, color 220ms ease, box-shadow 220ms ease;
 }
 
 .principle-card:last-child {
@@ -1605,7 +1619,7 @@ h3 {
     z-index: 2;
     background: var(--ink);
     color: var(--paper);
-    transform: translateY(-8px);
+    box-shadow: inset 0 0 0 2px rgba(112, 217, 225, 0.28);
   }
 
   .principle-card:hover p {
@@ -1784,6 +1798,14 @@ h3 {
   padding-bottom: 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.64);
   font-weight: 800;
+  transition: color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-email:hover,
+.contact-email:focus-visible {
+  border-bottom-color: var(--cyan-bright);
+  color: var(--cyan-bright);
+  box-shadow: 0 3px 0 rgba(112, 217, 225, 0.2);
 }
 
 .interest-form {
@@ -1811,6 +1833,59 @@ h3 {
   color: rgba(255, 255, 255, 0.46);
   font-size: 9px;
   font-weight: 700;
+}
+
+.interest-summary {
+  display: grid;
+  gap: 12px;
+  padding: 8px 0 4px;
+}
+
+.interest-summary h3,
+.interest-summary p {
+  margin: 0;
+}
+
+.interest-summary h3 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.08;
+}
+
+.interest-summary p {
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.65;
+}
+
+.interest-checklist {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+}
+
+.interest-checklist li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.interest-checklist li:last-child {
+  border-bottom: 0;
+}
+
+.interest-checklist span {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.interest-checklist strong {
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .interest-form label {
@@ -1867,19 +1942,194 @@ h3 {
   color: var(--brand-deep);
 }
 
-.button-form:hover {
+.button-form:hover,
+.button-form:focus-visible {
+  border-color: var(--cyan-bright);
   background: var(--mist-blue);
+  box-shadow: 0 0 0 3px rgba(112, 217, 225, 0.22);
 }
 
 .form-note,
+.form-privacy,
 .form-status {
   margin: 0;
   color: rgba(255, 255, 255, 0.48);
   font-size: 11px;
+  line-height: 1.55;
+}
+
+.interest-form .form-consent {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.interest-form .form-consent > input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--cyan);
+}
+
+.interest-form .form-consent > span {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.form-consent a,
+.form-privacy a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: rgba(112, 217, 225, 0.72);
+  text-underline-offset: 3px;
 }
 
 .form-status:not(:empty) {
   color: var(--status);
+}
+
+.form-status[data-state="manual"]:not(:empty) {
+  color: var(--amber);
+}
+
+.form-draft {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(112, 217, 225, 0.34);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.form-draft[hidden] {
+  display: none;
+}
+
+.form-draft > label {
+  display: grid;
+  gap: 8px;
+}
+
+.form-draft > label > span {
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.form-draft textarea {
+  min-height: 170px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.draft-copy,
+.modal-close {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.draft-copy {
+  justify-self: start;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.draft-copy:hover,
+.draft-copy:focus-visible,
+.modal-close:hover,
+.modal-close:focus-visible {
+  border-color: var(--cyan-bright);
+  background: rgba(112, 217, 225, 0.14);
+  color: var(--cyan-bright);
+  box-shadow: 0 0 0 3px rgba(112, 217, 225, 0.18);
+}
+
+.contact-modal[hidden] {
+  display: none;
+}
+
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.contact-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 14, 20, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.contact-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 640px);
+  max-height: calc(100svh - 48px);
+  overflow: auto;
+  border-radius: 6px;
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.46);
+  overscroll-behavior: contain;
+}
+
+.contact-modal-dialog .interest-form {
+  width: 100%;
+  border-color: rgba(112, 217, 225, 0.42);
+  background: rgba(5, 28, 40, 0.98);
+  color: var(--paper);
+}
+
+.contact-modal-dialog .form-head {
+  padding-right: 54px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.modal-intro {
+  display: grid;
+  gap: 10px;
+}
+
+.modal-intro h2,
+.modal-intro p {
+  margin: 0;
+}
+
+.modal-intro h2 {
+  padding-right: 44px;
+  font-size: 34px;
+}
+
+.modal-intro p {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .contact-mark {
@@ -2138,6 +2388,14 @@ h3 {
     border-radius: 4px;
     background: var(--paper);
     cursor: pointer;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .menu-toggle:hover,
+  .menu-toggle:focus-visible {
+    border-color: var(--brand);
+    background: var(--mist-blue);
+    box-shadow: 0 0 0 3px rgba(9, 116, 167, 0.14);
   }
 
   .menu-toggle span {
@@ -2814,6 +3072,27 @@ h3 {
     padding: 26px 20px;
   }
 
+  .contact-modal {
+    padding: 10px;
+  }
+
+  .contact-modal-dialog {
+    max-height: calc(100svh - 20px);
+  }
+
+  .contact-modal-dialog .interest-form {
+    padding-top: 30px;
+  }
+
+  .modal-close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .modal-intro h2 {
+    font-size: 30px;
+  }
+
   .form-head {
     align-items: flex-start;
     gap: 10px;
@@ -2986,13 +3265,13 @@ h3 {
     <a class="skip-link" href="#main">Перейти к содержанию</a>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-    <div class="network-bar" aria-label="Ресурсы экосистемы R&amp;M Group">
+    <div class="network-bar" aria-label="Ресурсы R&amp;M Group">
       <div class="network-inner">
         <a class="network-identity" href="">
           <i aria-hidden="true"></i>
-          <span>Экосистема R&amp;M</span>
+          <span>Направления R&amp;M</span>
         </a>
-        <nav class="network-links" aria-label="Направления экосистемы">
+        <nav class="network-links" aria-label="Направления R&amp;M Group">
           <a href="">Компания</a>
           <a href="rmg365">RMG 365</a>
           <a href="#top" aria-current="page">Mnemos 2.0</a>
@@ -3004,9 +3283,9 @@ h3 {
 
     <header class="site-header" data-header>
       <div class="header-inner">
-        <a class="brand" href="#top" aria-label="RMG 365 | Mnemos 2.0, на главную">
+        <a class="brand" href="#top" aria-label="R&amp;M Group | Mnemos 2.0, на главную">
           <img src="data:image/jpeg;base64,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" alt="R&amp;M Group">
-          <span class="brand-product"><small>RMG 365</small>Mnemos 2.0</span>
+          <span class="brand-product"><small>R&amp;M Group</small>Mnemos 2.0</span>
         </a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
@@ -3019,10 +3298,10 @@ h3 {
           <a href="#architecture">Контур</a>
           <a href="#product-principles">Подход</a>
           <a href="#roadmap">Что готовим</a>
-          <a class="mobile-contact" href="#contact">Связаться</a>
+          <a class="mobile-contact" href="#contact" data-contact-dialog-open aria-haspopup="dialog" aria-controls="contact-dialog">Обсудить направление</a>
         </nav>
 
-        <a class="header-action" href="#contact">
+        <a class="header-action" href="#contact" data-contact-dialog-open aria-haspopup="dialog" aria-controls="contact-dialog">
           <span>Обсудить направление</span>
           <span class="action-arrow" aria-hidden="true">&#8599;</span>
         </a>
@@ -3038,40 +3317,40 @@ h3 {
 
         <div class="hero-inner">
           <div class="hero-copy">
-            <p class="hero-status hero-reveal"><i aria-hidden="true"></i> Направление в разработке</p>
-            <p class="hero-overline hero-reveal">RMG 365 <span aria-hidden="true">/</span> AI-направление</p>
+            <p class="hero-status hero-reveal"><i aria-hidden="true"></i> Демо-кейс СКАР показан · направление в разработке</p>
+            <p class="hero-overline hero-reveal">R&amp;M Group <span aria-hidden="true">/</span> AI-направление <span aria-hidden="true">/</span> рабочее название</p>
             <h1 id="hero-title">
               <span>Mnemos</span>
               <span class="hero-title-outline">2.0</span>
             </h1>
-            <p class="hero-statement hero-reveal">Симбиоз сотрудника, процессов и нейросети</p>
+            <p class="hero-statement hero-reveal">От демонстрационного кейса к проверяемым AI-сценариям</p>
             <p class="hero-lead hero-reveal">
-              Формируем направление приватных AI-решений на платформе ELMA365.
-              В центре - рабочий контекст, контроль рисков и роль человека в принятии решений.
+              R&amp;M Group показывала демонстрационный кейс СКАР на ELMA365. Mnemos 2.0 - рабочее
+              название разрабатываемого направления; production-готовность, состав функций и связь компонентов пока не заявляются.
             </p>
             <div class="hero-actions hero-reveal">
               <a class="button button-primary" href="#principles">
                 <span>Познакомиться с подходом</span>
                 <span aria-hidden="true">&#8595;</span>
               </a>
-              <a class="button button-ghost" href="#contact">Сообщить об интересе</a>
+              <a class="button button-ghost" href="#contact" data-contact-dialog-open aria-haspopup="dialog" aria-controls="contact-dialog">Обсудить направление</a>
             </div>
           </div>
 
           <div class="hero-map" aria-label="Основные ориентиры направления">
             <div class="hero-map-head">
               <span><i aria-hidden="true"></i> Проектируемый контур</span>
-              <small>bicloud.ru</small>
+              <small>www.bicloud.ru</small>
             </div>
             <div class="hero-map-core">
-              <span class="map-code">AI / ELMA365</span>
+              <span class="map-code">AI-сценарии / ELMA365</span>
               <strong>Mnemos 2.0</strong>
-              <small>Контекст корпоративных процессов</small>
+              <small>Целевая логика корпоративных процессов</small>
             </div>
             <div class="hero-map-route route-context"><span>Контекст</span><i aria-hidden="true"></i></div>
-            <div class="hero-map-route route-human"><span>Сотрудник + AI</span><i aria-hidden="true"></i></div>
-            <div class="hero-map-route route-risk"><span>Контроль рисков</span><i aria-hidden="true"></i></div>
-            <div class="hero-map-foot">Концепция развивается вместе с прикладными сценариями</div>
+            <div class="hero-map-route route-human"><span>Роль сотрудника</span><i aria-hidden="true"></i></div>
+            <div class="hero-map-route route-risk"><span>СКАР: демо</span><i aria-hidden="true"></i></div>
+            <div class="hero-map-foot">Концепция и состав компонентов требуют проверки</div>
           </div>
         </div>
 
@@ -3101,7 +3380,7 @@ h3 {
           <div class="section-marker"><span>01</span> Режимы проектирования</div>
           <div>
             <p class="eyebrow">Что определяет направление</p>
-            <h2 id="principles-title">AI начинается не с модели, а с рабочего контура.</h2>
+          <h2 id="principles-title">AI начинается не с модели, а с рабочего контура</h2>
             <p class="section-intro">
               Четыре ориентира помогают оценивать будущие сценарии Mnemos 2.0 до того,
               как они становятся частью корпоративного процесса.
@@ -3130,7 +3409,7 @@ h3 {
               <div class="mode-copy">
                 <p class="mode-kicker">Рабочая рамка</p>
                 <h3>Контекст задачи важнее изолированного запроса</h3>
-                <p>Исследуем, как AI может учитывать состояние процесса, роль сотрудника и доступный рабочий контекст внутри ELMA365.</p>
+                <p>Исследуем сценарии, в которых AI учитывает состояние процесса, роль сотрудника и доступный рабочий контекст ELMA365.</p>
                 <div class="mode-facts">
                   <span>Процесс</span><span>Роль</span><span>Контекст</span>
                 </div>
@@ -3147,26 +3426,26 @@ h3 {
             <article class="mode-panel" role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" data-panel="privacy" hidden>
               <div class="mode-copy">
                 <p class="mode-kicker">Базовое условие</p>
-                <h3>Приватность закладывается в архитектуру</h3>
-                <p>Проектируем подход, при котором информация, проекты и бизнес-контекст остаются внутри согласованного корпоративного контура.</p>
+                <h3>Приватность - проектное требование</h3>
+                <p>Целевое требование - обрабатывать согласованные данные в утверждённом корпоративном контуре. Фактические границы, поставщики моделей и меры защиты определяются для каждого сценария; соответствие законам и сертификатам без реквизитов не заявляется.</p>
                 <div class="mode-facts">
                   <span>Доступ</span><span>Границы</span><span>Ответственность</span>
                 </div>
               </div>
               <div class="mode-diagram mode-diagram-privacy" aria-hidden="true">
                 <div class="privacy-frame">
-                  <span>Корпоративный контур</span>
+                  <span>Целевой корпоративный контур</span>
                   <div class="privacy-core"><small>Контекст</small><strong>Mnemos 2.0</strong></div>
                 </div>
-                <div class="privacy-gate">Контролируемый доступ</div>
+                <div class="privacy-gate">Границы доступа проектируются</div>
               </div>
             </article>
 
             <article class="mode-panel" role="tabpanel" id="panel-human" aria-labelledby="tab-human" data-panel="human" hidden>
               <div class="mode-copy">
                 <p class="mode-kicker">Совместная работа</p>
-                <h3>Нейросеть усиливает специалиста, а не вытесняет его</h3>
-                <p>Рассматриваем Mnemos 2.0 как дополнительный слой анализа и подготовки контекста. Итоговое действие остаётся частью роли сотрудника.</p>
+                <h3>Целевая модель: AI поддерживает, сотрудник подтверждает</h3>
+                <p>Проектируем Mnemos 2.0 как дополнительный слой подготовки контекста. В целевой модели критические действия подтверждает уполномоченный сотрудник; границы автоматизации фиксируются для каждого сценария.</p>
                 <div class="mode-facts">
                   <span>Экспертиза</span><span>AI-поддержка</span><span>Решение</span>
                 </div>
@@ -3174,15 +3453,15 @@ h3 {
               <div class="mode-diagram mode-diagram-human" aria-hidden="true">
                 <div class="human-node"><small>Экспертиза</small><strong>Сотрудник</strong></div>
                 <div class="human-bridge"><span>Общий контекст</span></div>
-                <div class="human-node human-node-ai"><small>Анализ</small><strong>Mnemos</strong></div>
+                <div class="human-node human-node-ai"><small>Проектируемый анализ</small><strong>Mnemos</strong></div>
               </div>
             </article>
 
             <article class="mode-panel" role="tabpanel" id="panel-risk" aria-labelledby="tab-risk" data-panel="risk" hidden>
               <div class="mode-copy">
                 <p class="mode-kicker">СКАР</p>
-                <h3>Риски должны становиться видимыми до решения</h3>
-                <p>СКАР формируется как направление контроля и анализа рисков. Состав показателей и прикладные сценарии ещё уточняются.</p>
+                <h3>Цель - раньше выявлять согласованные сигналы риска</h3>
+                <p>R&amp;M Group показывала демонстрационный кейс «Система контроля и анализа рисков» (СКАР) на ELMA365. Его связь с Mnemos, состав показателей и production-сценарии ещё уточняются.</p>
                 <div class="mode-facts">
                   <span>Сигнал</span><span>Анализ</span><span>Контроль</span>
                 </div>
@@ -3193,7 +3472,7 @@ h3 {
                   <span><i></i>Контекст</span>
                   <span><i></i>Решение</span>
                 </div>
-                <div class="risk-core"><small>Контур</small><strong>СКАР</strong><span>формируется</span></div>
+                <div class="risk-core"><small>Демо-кейс</small><strong>СКАР</strong><span>показан; развивается</span></div>
               </div>
             </article>
           </div>
@@ -3204,55 +3483,56 @@ h3 {
         <div class="architecture-inner">
           <div class="architecture-heading" data-reveal>
             <div class="section-marker section-marker-dark"><span>02</span> Предполагаемый контур</div>
-            <p class="eyebrow">Mnemos 2.0 внутри ELMA365</p>
-            <h2 id="architecture-title">Один рабочий маршрут без отдельного AI-острова.</h2>
+            <p class="eyebrow">Целевая архитектурная гипотеза для ELMA365</p>
+          <h2 id="architecture-title">Проектируем единый рабочий маршрут</h2>
             <p>
-              Схема показывает принцип, который закладываем в направление. Конкретный состав данных,
-              ролей и сценариев будет определяться вместе с прикладными задачами.
+              Схема ниже показывает целевую логику, которую предстоит проверить, а не действующую конфигурацию.
+              Использование ELMA Cortex пока не заявляется: стандартные компоненты ELMA, собственные модули
+              и связь с демонстрационным кейсом СКАР будут перечислены раздельно в техническом описании выбранного сценария.
             </p>
           </div>
 
-          <div class="architecture-map" data-reveal aria-label="Логическая схема предполагаемого контура Mnemos 2.0">
+          <div class="architecture-map" data-reveal aria-label="Логическая схема целевой архитектурной гипотезы Mnemos 2.0">
             <div class="architecture-lane lane-context">
               <span class="lane-index">01</span>
-              <small>Вход</small>
+              <small>Вход гипотезы</small>
               <strong>Рабочий контекст</strong>
               <p>Процесс, проект и роль сотрудника</p>
             </div>
             <div class="route-cell" aria-hidden="true"><i></i><span>&#8594;</span></div>
             <div class="architecture-lane lane-platform">
               <span class="lane-index">02</span>
-              <small>Основа</small>
+              <small>Целевая платформа</small>
               <strong>ELMA365</strong>
-              <p>Платформа, в которой планируются сценарии</p>
+              <p>Версии и точки интеграции уточняются для сценария</p>
             </div>
             <div class="route-cell" aria-hidden="true"><i></i><span>&#8594;</span></div>
             <div class="architecture-lane lane-mnemos">
               <span class="lane-index">03</span>
-              <small>AI-слой</small>
+              <small>Проектируемое направление</small>
               <strong>Mnemos 2.0</strong>
-              <p>Контекстный анализ в проектировании</p>
+              <p>Состав компонентов и функций требует проверки</p>
             </div>
             <div class="route-cell" aria-hidden="true"><i></i><span>&#8594;</span></div>
             <div class="architecture-lane lane-human">
               <span class="lane-index">04</span>
-              <small>Выход</small>
+              <small>Целевая модель</small>
               <strong>Сотрудник + AI</strong>
-              <p>Действие в рамках рабочей роли</p>
+              <p>Критические действия подтверждает уполномоченный сотрудник</p>
             </div>
 
             <div class="architecture-control">
               <div class="control-route" aria-hidden="true"><i></i><i></i></div>
               <div class="control-card">
-                <span><i aria-hidden="true"></i> Система контроля и анализа рисков</span>
+                <span><i aria-hidden="true"></i> Показанный демонстрационный кейс</span>
                 <strong>СКАР</strong>
-                <p>Планируемый контрольный слой. Логика и состав сценариев формируются.</p>
+                <p>Место в целевой архитектуре Mnemos и production-сценарии ещё проектируются.</p>
               </div>
             </div>
           </div>
 
           <p class="architecture-note" data-reveal>
-            <strong>Важно:</strong> это архитектурная гипотеза направления, а не описание готовой конфигурации продукта.
+            <strong>Важно:</strong> это архитектурная гипотеза, а не описание готовой конфигурации. Формальный статус MVP, production или GA не заявляется.
           </p>
         </div>
       </section>
@@ -3260,33 +3540,33 @@ h3 {
       <section class="section product-principles" id="product-principles" aria-labelledby="product-principles-title">
         <div class="principles-heading" data-reveal>
           <div class="section-marker"><span>03</span> Принципы продукта</div>
-          <p class="eyebrow">Не набор эффектов, а рабочая система</p>
-          <h2 id="product-principles-title">Четыре условия, без которых AI не становится частью бизнеса.</h2>
+          <p class="eyebrow">Ориентиры для проверки сценариев</p>
+          <h2 id="product-principles-title">Четыре проектных принципа корпоративного AI</h2>
         </div>
 
         <div class="principle-grid">
           <article class="principle-card" data-reveal style="--delay: 0ms">
             <span class="principle-number">01 / CONTEXT</span>
             <h3>Сначала рабочий контекст</h3>
-            <p>Сценарий оценивается через процесс, задачу и роль, а не только через возможности модели.</p>
+            <p>При проектировании сценария планируем учитывать процесс, задачу, роль и возможности модели.</p>
             <i aria-hidden="true"></i>
           </article>
           <article class="principle-card" data-reveal style="--delay: 90ms">
             <span class="principle-number">02 / PRIVATE</span>
-            <h3>Приватность как условие</h3>
-            <p>Границы информации и доступа должны определяться до подключения AI-сценария.</p>
+            <h3>Приватность как требование</h3>
+            <p>До проверки сценария планируем фиксировать состав данных, роли, права и границы обработки.</p>
             <i aria-hidden="true"></i>
           </article>
           <article class="principle-card" data-reveal style="--delay: 180ms">
             <span class="principle-number">03 / HUMAN</span>
-            <h3>Усиление специалиста</h3>
-            <p>AI помогает работать с контекстом, сохраняя за сотрудником роль и ответственность.</p>
+            <h3>Роль сотрудника</h3>
+            <p>В целевой модели AI готовит контекст, а критические действия подтверждает уполномоченный сотрудник.</p>
             <i aria-hidden="true"></i>
           </article>
           <article class="principle-card" data-reveal style="--delay: 270ms">
             <span class="principle-number">04 / RISK</span>
-            <h3>Управляемость рисков</h3>
-            <p>Наблюдаемость и контроль проектируются вместе со сценарием, а не после его запуска.</p>
+            <h3>Наблюдаемость сценария</h3>
+            <p>Планируем определять требования к логированию, наблюдаемости и контролю одновременно со сценарием.</p>
             <i aria-hidden="true"></i>
           </article>
         </div>
@@ -3297,39 +3577,39 @@ h3 {
           <div class="roadmap-heading" data-reveal>
             <div class="section-marker section-marker-dark"><span>04</span> Что готовим</div>
             <div>
-              <p class="eyebrow">Дорожная логика без искусственных дат</p>
-              <h2 id="roadmap-title">От рамки направления к проверяемым сценариям.</h2>
-              <p>Последовательность уточняет продукт по мере появления прикладного контекста. Этапы не означают заявленную готовность функций.</p>
+              <p class="eyebrow">Подтверждённый демо-кейс и дальнейший план</p>
+              <h2 id="roadmap-title">От демонстрационного кейса к проверяемым сценариям</h2>
+              <p>СКАР был показан как демонстрационный кейс на ELMA365. Дальнейшие этапы описывают план работ, а не готовность функций; формальный статус MVP, production или GA не заявляется.</p>
             </div>
           </div>
 
           <ol class="roadmap-list">
             <li class="roadmap-item is-current" data-reveal>
               <span class="roadmap-index">01</span>
-              <div><small>Формируем</small><h3>Рамку направления</h3><p>Фиксируем принципы: ELMA365, приватность, роль сотрудника и контроль рисков.</p></div>
+              <div><small>Показано</small><h3>Демонстрационный кейс СКАР</h3><p>Кейс представлен на ELMA365; состав, метрики и связь с Mnemos требуют документирования.</p></div>
             </li>
             <li class="roadmap-item" data-reveal style="--delay: 80ms">
               <span class="roadmap-index">02</span>
-              <div><small>Исследуем</small><h3>Прикладные сценарии</h3><p>Определяем задачи, в которых рабочий контекст действительно важнее отдельного AI-инструмента.</p></div>
+              <div><small>Формируем</small><h3>Рамку направления</h3><p>Фиксируем целевую платформу, требования к данным, роль сотрудника и принципы контроля.</p></div>
             </li>
             <li class="roadmap-item" data-reveal style="--delay: 160ms">
               <span class="roadmap-index">03</span>
-              <div><small>Проектируем</small><h3>Контур платформы</h3><p>Уточняем границы данных, роли и место Mnemos 2.0 в процессах ELMA365.</p></div>
+              <div><small>Исследуем</small><h3>Прикладные сценарии</h3><p>Определяем задачи, границы данных, роли и целевое место Mnemos в процессах ELMA365.</p></div>
             </li>
             <li class="roadmap-item" data-reveal style="--delay: 240ms">
               <span class="roadmap-index">04</span>
-              <div><small>Предстоит</small><h3>Проверка гипотез</h3><p>Формат проверки будет выбран после согласования приоритетного бизнес-сценария.</p></div>
+              <div><small>Предстоит</small><h3>Формальная проверка</h3><p>После выбора приоритетного сценария определим критерии проверки; готовый релиз пока не заявляется.</p></div>
             </li>
           </ol>
 
           <div class="roadmap-summary" data-reveal>
             <div>
-              <span>Уже зафиксировано</span>
-              <strong>ELMA365 · приватность · симбиоз сотрудника и AI · СКАР</strong>
+              <span>Подтверждено на текущем этапе</span>
+              <strong>Демонстрационный кейс СКАР на ELMA365</strong>
             </div>
             <div>
-              <span>Требует уточнения</span>
-              <strong>Приоритетные сценарии · границы данных · формат проверки</strong>
+              <span>Проектируется и требует проверки</span>
+              <strong>Сценарии · границы данных · роль сотрудника · состав компонентов · формат проверки</strong>
             </div>
           </div>
         </div>
@@ -3348,51 +3628,116 @@ h3 {
             <a class="contact-email" href="mailto:info@randmgroup.ru">info@randmgroup.ru <span aria-hidden="true">&#8599;</span></a>
           </div>
 
-          <form class="interest-form" data-interest-form data-reveal>
+          <form class="interest-form" data-interest-form data-reveal action="mailto:info@randmgroup.ru?subject=Интерес%20к%20направлению%20Mnemos%202.0" method="post" enctype="text/plain" accept-charset="UTF-8">
             <div class="form-head">
               <span><i aria-hidden="true"></i> Интерес к направлению</span>
               <small>MNEMOS / CONTACT</small>
             </div>
             <label>
               <span>Как к вам обращаться</span>
-              <input type="text" name="name" autocomplete="name" required>
+              <input type="text" data-field="name" autocomplete="name" maxlength="120" required>
             </label>
             <label>
-              <span>Компания</span>
-              <input type="text" name="company" autocomplete="organization">
+              <span>Компания (необязательно)</span>
+              <input type="text" data-field="company" autocomplete="organization" maxlength="180">
             </label>
             <label>
               <span>Рабочая почта</span>
-              <input type="email" name="email" autocomplete="email" required>
+              <input type="email" data-field="email" autocomplete="email" inputmode="email" maxlength="254" required>
             </label>
             <label>
               <span>Контекст задачи</span>
-              <textarea name="context" rows="4" required></textarea>
+              <textarea data-field="context" maxlength="4000" required></textarea>
+            </label>
+            <label class="form-consent">
+              <input type="checkbox" data-field="consent" required>
+              <span>Я согласен передать указанные данные ООО «ТехСУ» только для ответа на это обращение.</span>
             </label>
             <button class="button button-form" type="submit">
               <span>Подготовить письмо</span>
               <span aria-hidden="true">&#8599;</span>
             </button>
-            <p class="form-note">Данные останутся на устройстве до отправки письма.</p>
-            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            <div class="form-draft" data-form-draft hidden>
+              <label>
+                <span>Черновик письма — только чтение</span>
+                <textarea data-form-draft-text rows="9" readonly aria-label="Подготовленный текст письма"></textarea>
+              </label>
+              <button class="draft-copy" type="button" data-draft-copy>Скопировать черновик</button>
+            </div>
+            <p class="form-note">После нажатия текст собирается только в браузере. Мы попытаемся скопировать его, покажем черновик на странице и откроем почтовое приложение с адресом и темой без содержимого. Вставьте черновик в письмо вручную.</p>
+            <p class="form-privacy">Сайт не отправляет данные на сервер. Получатель и оператор: ООО «Технологии Современного Управления» (ООО «ТехСУ»), ИНН 7725719282. Цель - ответить на обращение о направлении Mnemos 2.0.</p>
+            <noscript><p class="form-note">JavaScript отключён: кнопка откроет статическое письмо без заполненных полей. Скопируйте введённые данные в письмо вручную.</p></noscript>
           </form>
         </div>
         <div class="contact-mark" aria-hidden="true">MNEMOS</div>
       </section>
 
-      <section class="ecosystem-return" aria-label="Возврат в экосистему R&amp;M Group">
+      <section class="ecosystem-return" aria-label="Возврат к направлениям R&amp;M Group">
         <div class="ecosystem-return-inner">
           <div>
             <span>R&amp;M Group</span>
-            <h2>Mnemos 2.0 развивается внутри единой экосистемы.</h2>
+            <h2>Mnemos 2.0 - разрабатываемое AI-направление R&amp;M Group</h2>
           </div>
           <a class="button button-dark" href="">
-            <span>Вернуться к экосистеме</span>
+            <span>Вернуться к направлениям</span>
             <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
       </section>
     </main>
+
+    <div class="contact-modal" id="contact-dialog" data-contact-modal role="dialog" aria-modal="true" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-description" hidden>
+      <div class="contact-modal-overlay" data-modal-overlay aria-hidden="true"></div>
+      <div class="contact-modal-dialog">
+        <button class="modal-close" type="button" data-modal-close aria-label="Закрыть форму">&times;</button>
+        <form class="interest-form" data-interest-form action="mailto:info@randmgroup.ru?subject=Интерес%20к%20направлению%20Mnemos%202.0" method="post" enctype="text/plain" accept-charset="UTF-8">
+          <div class="form-head">
+            <span><i aria-hidden="true"></i> Интерес к направлению</span>
+            <small>MNEMOS / DIALOG</small>
+          </div>
+          <div class="modal-intro">
+            <h2 id="contact-dialog-title">Обсудить направление</h2>
+            <p id="contact-dialog-description">Подготовьте текст обращения в браузере. Сайт не отправляет заполненные поля на сервер.</p>
+          </div>
+          <label>
+            <span>Как к вам обращаться</span>
+            <input type="text" data-field="name" autocomplete="name" maxlength="120" required>
+          </label>
+          <label>
+            <span>Компания (необязательно)</span>
+            <input type="text" data-field="company" autocomplete="organization" maxlength="180">
+          </label>
+          <label>
+            <span>Рабочая почта</span>
+            <input type="email" data-field="email" autocomplete="email" inputmode="email" maxlength="254" required>
+          </label>
+          <label>
+            <span>Контекст задачи</span>
+            <textarea data-field="context" maxlength="4000" required></textarea>
+          </label>
+          <label class="form-consent">
+            <input type="checkbox" data-field="consent" required>
+            <span>Я согласен передать указанные данные ООО «ТехСУ» только для ответа на это обращение.</span>
+          </label>
+          <button class="button button-form" type="submit">
+            <span>Подготовить письмо</span>
+            <span aria-hidden="true">&#8599;</span>
+          </button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          <div class="form-draft" data-form-draft hidden>
+            <label>
+              <span>Черновик письма — только чтение</span>
+              <textarea data-form-draft-text rows="9" readonly aria-label="Подготовленный текст письма"></textarea>
+            </label>
+            <button class="draft-copy" type="button" data-draft-copy>Скопировать черновик</button>
+          </div>
+          <p class="form-note">После нажатия текст собирается только в браузере. Мы попытаемся скопировать его, покажем черновик и откроем почтовое приложение с адресом и темой без содержимого. Вставьте черновик в письмо вручную.</p>
+          <p class="form-privacy">Сайт не отправляет данные на сервер. Получатель и оператор: ООО «Технологии Современного Управления» (ООО «ТехСУ»), ИНН 7725719282.</p>
+          <noscript><p class="form-note">JavaScript отключён: используйте форму в контактной секции или напишите на info@randmgroup.ru вручную.</p></noscript>
+        </form>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <div class="footer-inner">
@@ -3400,8 +3745,8 @@ h3 {
           <img src="data:image/jpeg;base64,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" alt="R&amp;M Group">
         </a>
         <div class="footer-copy">
-          <p>RMG 365 | Mnemos 2.0. AI-направление экосистемы R&amp;M Group.</p>
-          <small>Бренд ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.</small>
+          <p>Mnemos 2.0. Разрабатываемое AI-направление R&amp;M Group.</p>
+          <small>Оператор страницы - ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.</small>
         </div>
         <div class="footer-links">
           <a href="">Компания</a>
@@ -3409,7 +3754,7 @@ h3 {
           <a href="service?tab=knowledge#services">Знания</a>
           <a href="service?tab=support#services">Поддержка</a>
         </div>
-        <small class="footer-copyright">© 2026 ООО «ТехСУ»</small>
+        <small class="footer-copyright">2026 · ООО «ТехСУ»</small>
       </div>
     </footer>
     <script>
@@ -3494,6 +3839,70 @@ h3 {
     if (window.innerWidth > 1040) closeMenu();
   });
 
+  const contactModal = document.querySelector("[data-contact-modal]");
+  const contactModalTriggers = document.querySelectorAll("[data-contact-dialog-open]");
+  const contactModalClose = contactModal?.querySelector("[data-modal-close]");
+  const contactModalOverlay = contactModal?.querySelector("[data-modal-overlay]");
+  let contactModalOpener = null;
+
+  const getModalFocusable = () => Array.from(contactModal.querySelectorAll(
+    "a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"
+  )).filter((element) => !element.hidden && element.offsetParent !== null);
+
+  const openContactModal = (opener) => {
+    if (!contactModal) return;
+    contactModalOpener = opener;
+    closeMenu();
+    contactModal.hidden = false;
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => contactModalClose?.focus());
+  };
+
+  const closeContactModal = () => {
+    if (!contactModal || contactModal.hidden) return;
+    contactModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    const returnTarget = contactModalOpener;
+    contactModalOpener = null;
+    if (returnTarget?.isConnected) returnTarget.focus();
+  };
+
+  contactModalTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      openContactModal(trigger);
+    });
+  });
+
+  contactModalClose?.addEventListener("click", closeContactModal);
+  contactModalOverlay?.addEventListener("click", closeContactModal);
+
+  contactModal?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeContactModal();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const focusable = getModalFocusable();
+    if (!focusable.length) {
+      event.preventDefault();
+      contactModalClose?.focus();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
   const tabs = Array.from(document.querySelectorAll("[role='tab']"));
   const panels = Array.from(document.querySelectorAll("[role='tabpanel']"));
 
@@ -3562,31 +3971,74 @@ h3 {
     });
   }
 
-  const form = document.querySelector("[data-interest-form]");
-  const formStatus = form.querySelector(".form-status");
+  const STATIC_MAILTO = "mailto:info@randmgroup.ru?subject=Интерес%20к%20направлению%20Mnemos%202.0";
+  const interestForms = document.querySelectorAll("[data-interest-form]");
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const company = String(data.get("company") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const context = String(data.get("context") || "").trim();
-    const subject = "Интерес к направлению Mnemos 2.0";
-    const body = [
-      `Имя: ${name}`,
-      `Компания: ${company || "не указана"}`,
-      `Рабочая почта: ${email}`,
+  const buildMailDraft = (form) => {
+    const fieldValue = (field) => form.querySelector(`[data-field='${field}']`)?.value.trim() || "";
+    return [
+      "Здравствуйте!",
+      "",
+      `Как обращаться: ${fieldValue("name")}`,
+      `Компания: ${fieldValue("company") || "не указана"}`,
+      `Рабочая почта: ${fieldValue("email")}`,
       "",
       "Контекст задачи:",
-      context
+      fieldValue("context"),
+      "",
+      "Согласие на передачу данных для ответа на обращение подтверждено."
     ].join("\n");
+  };
 
-    formStatus.textContent = "Письмо подготовлено в почтовом приложении.";
-    window.location.href = `mailto:info@randmgroup.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const copyDraft = async (draft) => {
+    if (!navigator.clipboard?.writeText) return false;
+    try {
+      await navigator.clipboard.writeText(draft);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  interestForms.forEach((form) => {
+    const status = form.querySelector("[data-form-status]");
+    const draftPanel = form.querySelector("[data-form-draft]");
+    const draftText = form.querySelector("[data-form-draft-text]");
+    const draftCopy = form.querySelector("[data-draft-copy]");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) {
+        status.dataset.state = "manual";
+        status.textContent = "Заполните обязательные поля и подтвердите согласие.";
+        return;
+      }
+
+      const draft = buildMailDraft(form);
+      draftText.value = draft;
+      draftPanel.hidden = false;
+      status.dataset.state = "";
+      status.textContent = "Черновик подготовлен. Пытаемся скопировать его в буфер обмена.";
+
+      const copied = await copyDraft(draft);
+      status.dataset.state = copied ? "" : "manual";
+      status.textContent = copied
+        ? "Черновик скопирован. Открываем почтовое приложение с пустым телом письма — вставьте текст из буфера обмена."
+        : "Автоматическое копирование недоступно. Скопируйте показанный черновик вручную; почтовое приложение откроется с пустым телом письма.";
+
+      window.location.href = STATIC_MAILTO;
+    });
+
+    draftCopy.addEventListener("click", async () => {
+      const copied = await copyDraft(draftText.value);
+      status.dataset.state = copied ? "" : "manual";
+      status.textContent = copied
+        ? "Черновик скопирован в буфер обмена."
+        : "Не удалось скопировать автоматически. Выделите текст черновика и скопируйте его вручную.";
+      if (!copied) draftText.focus();
+    });
   });
+
 })();
 
     </script>

@@ -4,6 +4,7 @@
     <base href="/randmgroup-ecosystem-preview/">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
     <title>RMG 365 - продукты и решения для ELMA365</title>
     <meta name="description" content="RMG 365: непрерывная миграция с ELMA3/4, интеграция с FreeSWITCH, учет времени, Dev Tools и решения IEE 365 для ELMA365.">
     <meta name="theme-color" content="#07151d">
@@ -165,7 +166,8 @@ body {
   line-height: 1.55;
 }
 
-body.nav-open {
+body.nav-open,
+body.contact-modal-open {
   overflow: hidden;
 }
 
@@ -244,11 +246,13 @@ h3 {
   border-radius: 4px;
   background: var(--paper);
   color: var(--ink);
-  transform: translateY(-160%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .scroll-progress {
@@ -410,15 +414,14 @@ h3 {
   left: 0;
   height: 2px;
   background: var(--brand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 220ms ease;
+  opacity: 0;
+  transition: opacity 220ms ease;
 }
 
 .main-nav a:hover::after,
 .main-nav a:focus-visible::after,
 .main-nav a.is-current::after {
-  transform: scaleX(1);
+  opacity: 1;
 }
 
 .main-nav .mobile-contact {
@@ -442,7 +445,7 @@ h3 {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
-  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease;
+  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .header-action {
@@ -451,14 +454,10 @@ h3 {
   color: var(--paper);
 }
 
-.action-arrow,
-.button span:last-child {
-  transition: transform 220ms ease;
-}
-
-.header-action:hover .action-arrow,
-.button:hover span:last-child {
-  transform: translate(3px, -3px);
+.header-action:hover,
+.header-action:focus-visible {
+  background: var(--brand-deep);
+  box-shadow: 0 10px 28px rgba(9, 23, 31, 0.16);
 }
 
 .button-primary {
@@ -466,9 +465,9 @@ h3 {
   color: var(--paper);
 }
 
-.button-primary:hover {
+.button-primary:hover,
+.button-primary:focus-visible {
   background: var(--brand-deep);
-  transform: translateY(-2px);
 }
 
 .button-ghost {
@@ -478,7 +477,8 @@ h3 {
   backdrop-filter: blur(10px);
 }
 
-.button-ghost:hover {
+.button-ghost:hover,
+.button-ghost:focus-visible {
   border-color: rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.1);
 }
@@ -702,14 +702,14 @@ h3 {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(14px);
   pointer-events: auto;
-  transition: border-color 220ms ease, transform 220ms ease, background 220ms ease;
+  transition: border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
 }
 
 .map-panel:hover,
 .map-panel:focus-visible {
   border-color: rgba(89, 198, 210, 0.8);
   background: rgba(6, 31, 42, 0.92);
-  transform: translateY(-4px);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.36);
 }
 
 .map-panel-status {
@@ -1021,7 +1021,7 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--paper);
-  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .product-card::before {
@@ -1032,21 +1032,19 @@ h3 {
   left: 0;
   height: 4px;
   background: var(--brand);
-  transform: scaleX(0.18);
-  transform-origin: left;
-  transition: transform 260ms ease;
+  opacity: 0.28;
+  transition: opacity 260ms ease;
 }
 
 .product-card:hover,
 .product-card:focus-within {
   border-color: #a9c4cf;
   box-shadow: 0 18px 44px rgba(13, 37, 48, 0.1);
-  transform: translateY(-4px);
 }
 
 .product-card:hover::before,
 .product-card:focus-within::before {
-  transform: scaleX(1);
+  opacity: 1;
 }
 
 .product-featured {
@@ -1161,12 +1159,13 @@ h3 {
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
-  transition: color 180ms ease, gap 180ms ease;
+  transition: color 180ms ease, border-color 180ms ease;
 }
 
 .product-link:hover,
-.text-link:hover {
-  gap: 26px;
+.product-link:focus-visible,
+.text-link:hover,
+.text-link:focus-visible {
   color: var(--brand);
 }
 
@@ -1709,7 +1708,7 @@ a.resource-item:focus-visible {
   color: var(--brand);
   font-size: 20px;
   font-style: normal;
-  transition: color 220ms ease, transform 220ms ease;
+  transition: color 220ms ease;
 }
 
 a.resource-item:hover .resource-code,
@@ -1726,11 +1725,6 @@ a.resource-item:focus-visible > i {
 a.resource-item:hover > p,
 a.resource-item:focus-visible > p {
   opacity: 0.75;
-}
-
-a.resource-item:hover > i,
-a.resource-item:focus-visible > i {
-  transform: translate(3px, -3px);
 }
 
 .resource-links {
@@ -1832,6 +1826,224 @@ a.resource-item:focus-visible > i {
   width: 86px;
   height: 4px;
   background: var(--coral);
+}
+
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.contact-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(2, 14, 20, 0.8);
+  backdrop-filter: blur(7px);
+  cursor: default;
+}
+
+.contact-modal__dialog {
+  position: relative;
+  width: min(100%, 820px);
+  max-height: calc(100dvh - 48px);
+  padding: 44px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(89, 198, 210, 0.42);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.42);
+}
+
+.contact-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-modal__close:hover,
+.contact-modal__close:focus-visible {
+  border-color: var(--brand);
+  background: var(--mist);
+  color: var(--brand);
+  box-shadow: 0 6px 18px rgba(13, 37, 48, 0.1);
+}
+
+.contact-modal__kicker {
+  margin: 0 56px 10px 0;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.contact-modal__dialog h2 {
+  max-width: 650px;
+  font-size: 42px;
+}
+
+.contact-modal__intro {
+  max-width: 680px;
+  margin: 16px 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-form__field {
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.contact-form__field--wide,
+.contact-form__consent,
+.contact-form__actions,
+.contact-form__note,
+.contact-form__status,
+.contact-form__draft-wrap {
+  grid-column: 1 / -1;
+}
+
+.contact-form__field input,
+.contact-form__field textarea,
+.contact-form__draft {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f6f9fa;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.contact-form__field input {
+  min-height: 48px;
+  padding: 0 14px;
+}
+
+.contact-form__field textarea {
+  min-height: 124px;
+  padding: 13px 14px;
+  resize: vertical;
+}
+
+.contact-form__field input:hover,
+.contact-form__field textarea:hover,
+.contact-form__draft:hover {
+  border-color: #9eb8c1;
+}
+
+.contact-form__field input:focus-visible,
+.contact-form__field textarea:focus-visible,
+.contact-form__draft:focus-visible,
+.contact-form__consent input:focus-visible {
+  border-color: var(--brand);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px rgba(9, 126, 181, 0.14);
+  outline: none;
+}
+
+.contact-form__consent {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.contact-form__consent input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--brand);
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-form__submit {
+  border: 0;
+  cursor: pointer;
+}
+
+.contact-form__mail {
+  border-bottom: 1px solid currentColor;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 800;
+  transition: color 180ms ease;
+}
+
+.contact-form__mail:hover,
+.contact-form__mail:focus-visible {
+  color: var(--brand-deep);
+}
+
+.contact-form__note,
+.contact-form__status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contact-form__note {
+  color: var(--muted);
+}
+
+.contact-form__status {
+  min-height: 1.5em;
+  color: var(--brand-deep);
+  font-weight: 700;
+}
+
+.contact-form__draft-wrap label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.contact-form__draft {
+  min-height: 160px;
+  padding: 13px 14px;
+  resize: vertical;
 }
 
 .site-footer {
@@ -2517,6 +2729,35 @@ a.resource-item:focus-visible > i {
     font-size: 120px;
   }
 
+  .contact-modal {
+    place-items: end center;
+    padding: 12px;
+  }
+
+  .contact-modal__dialog {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 36px 20px 24px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .contact-modal__dialog h2 {
+    font-size: 34px;
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form__field--wide,
+  .contact-form__consent,
+  .contact-form__actions,
+  .contact-form__note,
+  .contact-form__status,
+  .contact-form__draft-wrap {
+    grid-column: 1;
+  }
+
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -2635,13 +2876,13 @@ a.resource-item:focus-visible > i {
     <a class="skip-link" href="#main">Перейти к содержанию</a>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-    <div class="network-bar" aria-label="Ресурсы экосистемы R&amp;M Group">
+    <div class="network-bar" aria-label="Ресурсы R&amp;M Group">
       <div class="network-inner">
         <a class="network-identity" href="">
           <i aria-hidden="true"></i>
-          <span>Экосистема R&amp;M</span>
+          <span>Направления R&amp;M</span>
         </a>
-        <nav class="network-links" aria-label="Направления экосистемы">
+        <nav class="network-links" aria-label="Направления R&amp;M Group">
           <a href="">Компания</a>
           <a href="#top" aria-current="page">RMG 365</a>
           <a href="mnemos">Mnemos 2.0</a>
@@ -2669,10 +2910,10 @@ a.resource-item:focus-visible > i {
           <a href="#migration">Миграция</a>
           <a href="#pricing">IEE 365</a>
           <a href="#infocenter">Инфоцентр</a>
-          <a class="mobile-contact" href="#contact">Запросить демо</a>
+          <a class="mobile-contact" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>Запросить демо</a>
         </nav>
 
-        <a class="header-action" href="#contact">
+        <a class="header-action" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>
           <span>Запросить демо</span>
           <span class="action-arrow" aria-hidden="true">&#8599;</span>
         </a>
@@ -2695,8 +2936,8 @@ a.resource-item:focus-visible > i {
             </h1>
             <p class="hero-statement hero-reveal">Продукты и решения для ELMA365</p>
             <p class="hero-lead hero-reveal">
-              Переносим действующие системы без остановки бизнеса, подключаем готовые интеграции
-              и даем команде инструменты для ежедневной работы с платформой.
+              Организуем поэтапный переход при параллельной работе исходной системы, подключаем компоненты
+              после проверки совместимости и предоставляем документированные инструменты для ELMA365.
             </p>
             <div class="hero-actions hero-reveal" aria-label="Основные действия">
               <a class="button button-primary" href="#products">
@@ -2709,12 +2950,12 @@ a.resource-item:focus-visible > i {
 
           <div class="migration-map hero-reveal" aria-label="Непрерывный переход с ELMA3/4 на ELMA365">
             <div class="map-label map-source"><i></i><span>ELMA3 / ELMA4</span></div>
-            <div class="map-label map-sync"><i></i><span>Синхронизация</span></div>
+            <div class="map-label map-sync"><i></i><span>ELMA3/4 &#8594; ELMA365</span></div>
             <div class="map-label map-target"><i></i><span>ELMA365</span></div>
             <a class="map-panel" href="#migration">
-              <span class="map-panel-status"><i></i> Непрерывная миграция</span>
-              <strong>Данные движутся.<br>Бизнес продолжает работу.</strong>
-              <small>Поэтапный перенос с сохранением актуальности данных</small>
+              <span class="map-panel-status"><i></i> Поэтапная миграция</span>
+              <strong>Согласованные данные<br>переносятся в ELMA365.</strong>
+              <small>Односторонняя синхронизация; доступность и RPO/RTO определяются проектом</small>
               <span class="map-panel-link">Посмотреть схему <b aria-hidden="true">&#8594;</b></span>
             </a>
           </div>
@@ -2735,18 +2976,18 @@ a.resource-item:focus-visible > i {
           </div>
           <div class="fact-item">
             <span>02</span>
-            <strong>Без остановки</strong>
-            <p>поэтапная миграция с синхронизацией</p>
+            <strong>Поэтапный переход</strong>
+            <p>параллельная работа — по согласованному плану</p>
           </div>
           <div class="fact-item">
             <span>03</span>
-            <strong>Готовые компоненты</strong>
-            <p>для интеграции, учета и разработки</p>
+            <strong>Компоненты ELMA365</strong>
+            <p>с версионными требованиями и настройкой</p>
           </div>
           <div class="fact-item fact-item-accent">
             <span>04</span>
-            <strong>Единый контур</strong>
-            <p>продукты и проектная экспертиза R&amp;M Group</p>
+            <strong>Решения и услуги</strong>
+            <p>поставляются R&amp;M Group по договору</p>
           </div>
         </div>
       </section>
@@ -2755,9 +2996,9 @@ a.resource-item:focus-visible > i {
         <div class="section-head" data-reveal>
           <div class="section-marker"><span>01</span> Каталог продуктов</div>
           <div class="section-heading-copy">
-            <p class="eyebrow">Готово к подключению</p>
-            <h2 id="products-title">Типовые задачи не нужно решать с нуля</h2>
-            <p>Выберите направление, чтобы увидеть подходящие продукты и актуальные условия поставки.</p>
+            <p class="eyebrow">Компоненты с условиями подключения</p>
+            <h2 id="products-title">Готовые решения с проверкой совместимости</h2>
+            <p>Для каждого компонента указаны минимальная версия, поддерживаемая редакция и необходимые настройки.</p>
           </div>
         </div>
 
@@ -2780,12 +3021,12 @@ a.resource-item:focus-visible > i {
             <div>
               <p class="product-kind">Флагманский продукт</p>
               <h3>Непрерывная миграция</h3>
-              <p>Поэтапный переход с ELMA3/4 на ELMA365 с постоянной синхронизацией данных.</p>
+              <p>Поэтапный переход с односторонней синхронизацией поддерживаемых данных из ELMA3/4 в ELMA365.</p>
             </div>
             <ul>
-              <li>Действующая система остается доступной</li>
-              <li>Перенос по выбранным процессам и данным</li>
-              <li>Контролируемое переключение на ELMA365</li>
+              <li>Текущий релиз: ELMA365 On-Premises 2023.3+; SaaS Standard не поддерживается</li>
+              <li>Перенос согласованных процессов и данных</li>
+              <li>Доступность и RPO/RTO определяются проектом</li>
             </ul>
             <a class="product-link" href="#migration">Как это работает <span aria-hidden="true">&#8594;</span></a>
           </article>
@@ -2793,40 +3034,40 @@ a.resource-item:focus-visible > i {
           <article class="product-card" data-category="integration" data-reveal style="--delay: 80ms">
             <div class="product-card-top">
               <span class="product-code">TEL / 02</span>
-              <span class="condition-badge condition-free">Бесплатно</span>
+              <span class="condition-badge condition-free">Бесплатный компонент</span>
             </div>
             <div>
               <p class="product-kind">Коммуникации</p>
               <h3>Интеграция с FreeSWITCH</h3>
-              <p>Звонки, история коммуникаций и данные телефонии в контексте рабочих карточек ELMA365.</p>
+              <p>Входящие и исходящие звонки, открытие карточки, пропущенные вызовы и записи разговоров. Для ELMA365 2025.7+; SaaS Standard не поддерживается. Требуются PBX FreeSWITCH и настройка.</p>
             </div>
-            <a class="product-link" href="#contact">Запросить подключение <span aria-hidden="true">&#8599;</span></a>
+            <a class="product-link" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>Запросить проверку совместимости <span aria-hidden="true">&#8599;</span></a>
           </article>
 
           <article class="product-card" data-category="tools" data-reveal style="--delay: 160ms">
             <div class="product-card-top">
               <span class="product-code">TIME / 03</span>
-              <span class="condition-badge condition-free">Бесплатно</span>
+              <span class="condition-badge condition-free">Бесплатный компонент</span>
             </div>
             <div>
               <p class="product-kind">Работа команды</p>
               <h3>Учет времени</h3>
-              <p>Фиксация трудозатрат по задачам и проектам для прозрачного планирования загрузки.</p>
+              <p>Фиксация времени в настроенных приложениях и объектах. Для ELMA365 2023.8+; все виды поставок и редакций платформы.</p>
             </div>
-            <a class="product-link" href="#contact">Получить продукт <span aria-hidden="true">&#8599;</span></a>
+            <a class="product-link" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>Запросить подключение <span aria-hidden="true">&#8599;</span></a>
           </article>
 
           <article class="product-card" data-category="tools" data-reveal style="--delay: 240ms">
             <div class="product-card-top">
               <span class="product-code">DEV / 04</span>
-              <span class="condition-badge condition-free">Бесплатно</span>
+              <span class="condition-badge condition-free">Бесплатный компонент</span>
             </div>
             <div>
               <p class="product-kind">Разработка</p>
               <h3>Dev Tools</h3>
-              <p>Набор инструментов для диагностики, настройки и ежедневной разработки на ELMA365.</p>
+              <p>Окружения, просмотр XML/JSON, Web API helpers и логирование скриптов. Для ELMA365 2026.4+; все виды поставок и редакций платформы.</p>
             </div>
-            <a class="product-link" href="#contact">Получить инструменты <span aria-hidden="true">&#8599;</span></a>
+            <a class="product-link" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>Запросить подключение <span aria-hidden="true">&#8599;</span></a>
           </article>
         </div>
 
@@ -2838,10 +3079,11 @@ a.resource-item:focus-visible > i {
           <div class="migration-copy" data-reveal>
             <div class="section-marker section-marker-dark"><span>02</span> Непрерывная миграция</div>
             <p class="eyebrow">ELMA3/4 &#8594; ELMA365</p>
-            <h2 id="migration-title">Переход по этапам, а не одним рискованным переключением</h2>
+            <h2 id="migration-title">Типовой переход по этапам после обследования</h2>
             <p>
-              Новая система запускается параллельно с действующей. Данные синхронизируются,
-              процессы переносятся выбранными очередями, а пользователи переходят без остановки бизнеса.
+              ELMA365 запускается рядом с действующей ELMA3/4. Поддерживаемые данные синхронизируются только
+              из ELMA3/4 в ELMA365, а процессы переносятся согласованными очередями. Доступность, RPO/RTO
+              и окно переключения фиксируются в проектном плане и SLA.
             </p>
           </div>
 
@@ -2855,8 +3097,8 @@ a.resource-item:focus-visible > i {
 
             <div class="diagram-channel" aria-hidden="true">
               <span class="channel-line channel-forward"><i></i><i></i><i></i></span>
-              <span class="channel-core"><i></i><strong>CM</strong><small>sync</small></span>
-              <span class="channel-line channel-return"><i></i><i></i><i></i></span>
+              <span class="channel-core"><i></i><strong>CM</strong><small>3/4 &#8594; 365</small></span>
+              <span class="channel-line channel-forward"><i></i><i></i><i></i></span>
             </div>
 
             <div class="diagram-system diagram-target">
@@ -2867,8 +3109,8 @@ a.resource-item:focus-visible > i {
             </div>
 
             <div class="business-lane">
-              <span><i></i> Работа продолжается</span>
-              <strong>Синхронизация поддерживает оба контура актуальными до переключения</strong>
+              <span><i></i> Параллельная работа по плану</span>
+              <strong>Данные: ELMA3/4 &#8594; ELMA365; обратная синхронизация истории не предусмотрена</strong>
             </div>
           </div>
 
@@ -2876,22 +3118,22 @@ a.resource-item:focus-visible > i {
             <li data-reveal style="--delay: 0ms">
               <span>01</span>
               <strong>Подготовка</strong>
-              <p>Определяем очередность процессов, объем данных и правила синхронизации.</p>
+              <p>После обследования согласуем очередность, объем данных, RPO/RTO, окно и план возврата.</p>
             </li>
             <li data-reveal style="--delay: 80ms">
               <span>02</span>
               <strong>Параллельный запуск</strong>
-              <p>Разворачиваем ELMA365 рядом с действующей системой и запускаем обмен.</p>
+              <p>Разворачиваем ELMA365 рядом с действующей системой и запускаем односторонний обмен.</p>
             </li>
             <li data-reveal style="--delay: 160ms">
               <span>03</span>
               <strong>Поэтапный перенос</strong>
-              <p>Переводим процессы и пользователей последовательными управляемыми этапами.</p>
+              <p>Переводим согласованные процессы и пользователей последовательными этапами.</p>
             </li>
             <li data-reveal style="--delay: 240ms">
               <span>04</span>
               <strong>Переключение</strong>
-              <p>Фиксируем результат, проверяем данные и завершаем работу старого контура.</p>
+              <p>Сверяем данные по согласованным критериям; вывод исходного контура выполняется по плану проекта.</p>
             </li>
           </ol>
         </div>
@@ -2903,7 +3145,7 @@ a.resource-item:focus-visible > i {
           <div class="section-heading-copy">
             <p class="eyebrow">IEE 365</p>
             <h2 id="pricing-title">Понятный состав решения до начала работ</h2>
-            <p>Базовая интеграция формирует основу, а прикладные блоки подключаются под задачи компании.</p>
+            <p>Базовая интеграция формирует основу. CRM, Проекты и ECM — дополнительные интеграционные контуры; точный состав определяется спецификацией.</p>
           </div>
         </div>
 
@@ -2911,27 +3153,27 @@ a.resource-item:focus-visible > i {
           <div class="price-table" data-reveal role="table" aria-label="Стоимость решений IEE 365">
             <div class="price-row price-head" role="row">
               <span role="columnheader">Компонент IEE 365</span>
-              <span role="columnheader">Стоимость</span>
+              <span role="columnheader">Тарифы и стоимость</span>
             </div>
             <div class="price-row price-primary" role="row">
-              <span role="cell"><strong>Базовая интеграция</strong><small>Основа решения и непрерывная миграция CM</small></span>
-              <span role="cell"><strong>170 000 ₽</strong></span>
+              <span role="cell"><strong>Базовая интеграция</strong><small>Основа IEE 365 и интеграция CM</small></span>
+              <span role="cell"><strong>170 000 ₽</strong><small>Малый бизнес · до 30 виртуальных лицензий</small><small>Средний бизнес · 450 000 ₽ · до 150</small><small>Крупный бизнес · по запросу · без лимита</small></span>
             </div>
             <div class="price-row" role="row">
-              <span role="cell"><strong>CRM</strong><small>Клиенты, сделки и продажи</small></span>
-              <span role="cell"><strong>75 000 ₽</strong></span>
+              <span role="cell"><strong>Интеграция с CRM</strong><small>Дополнительный контур; состав — по спецификации</small></span>
+              <span role="cell"><strong>75 000 ₽</strong><small>Малый бизнес · до 30 виртуальных лицензий</small><small>Средний бизнес · 190 000 ₽ · до 150</small><small>Крупный бизнес · по запросу · без лимита</small></span>
             </div>
             <div class="price-row" role="row">
-              <span role="cell"><strong>Проекты</strong><small>Проектное управление и исполнение</small></span>
-              <span role="cell"><strong>120 000 ₽</strong></span>
+              <span role="cell"><strong>Интеграция с Проектами</strong><small>Дополнительный контур; состав — по спецификации</small></span>
+              <span role="cell"><strong>120 000 ₽</strong><small>Малый бизнес · до 30 виртуальных лицензий</small><small>Средний бизнес · 290 000 ₽ · до 150</small><small>Крупный бизнес · по запросу · без лимита</small></span>
             </div>
             <div class="price-row" role="row">
-              <span role="cell"><strong>ECM</strong><small>Корпоративные документы и маршруты</small></span>
-              <span role="cell"><strong>75 000 ₽</strong></span>
+              <span role="cell"><strong>Интеграция с ECM</strong><small>Дополнительный контур; состав — по спецификации</small></span>
+              <span role="cell"><strong>75 000 ₽</strong><small>Малый бизнес · до 30 виртуальных лицензий</small><small>Средний бизнес · 190 000 ₽ · до 150</small><small>Крупный бизнес · по запросу · без лимита</small></span>
             </div>
             <div class="price-row price-soon" role="row">
-              <span role="cell"><strong>Управление договорами</strong><small>Подготовка, согласование и контроль</small></span>
-              <span role="cell"><strong>Скоро</strong></span>
+              <span role="cell"><strong>Интеграция с Управлением договорами</strong><small>Планируемый контур; требуются базовая интеграция, CRM и ECM</small></span>
+              <span role="cell"><strong>Скоро</strong><small>Срок готовности — по запросу</small></span>
             </div>
           </div>
 
@@ -2940,11 +3182,13 @@ a.resource-item:focus-visible > i {
             <h3 id="conditions-title">Что доступно вместе с решением</h3>
             <ul>
               <li><span>CM</span><strong>Включена в IEE 365 / базовую интеграцию</strong></li>
-              <li><span>FreeSWITCH</span><strong>Бесплатно</strong></li>
-              <li><span>Учет времени</span><strong>Бесплатно</strong></li>
-              <li><span>Dev Tools</span><strong>Бесплатно</strong></li>
+              <li><span>Зависимости</span><strong>CRM, Проекты и ECM требуют базовой интеграции; контур договоров — также CRM и ECM</strong></li>
+              <li><span>FreeSWITCH</span><strong>Компонент бесплатный; PBX, настройка и внедрение — отдельно</strong></li>
+              <li><span>Учет времени</span><strong>Компонент бесплатный; настройка приложений и внедрение — отдельно</strong></li>
+              <li><span>Dev Tools</span><strong>Компонент бесплатный; поддержка и работы — по отдельным условиям</strong></li>
+              <li><span>Цены</span><strong>НДС и срок действия цен уточняются в коммерческом предложении</strong></li>
             </ul>
-            <a class="text-link text-link-light" href="#contact">Уточнить состав решения <span aria-hidden="true">&#8594;</span></a>
+            <a class="text-link text-link-light" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>Запросить расчет и состав решения <span aria-hidden="true">&#8594;</span></a>
           </aside>
         </div>
       </section>
@@ -2959,16 +3203,16 @@ a.resource-item:focus-visible > i {
           </div>
 
           <div class="resource-list" aria-label="Ресурсы RMG 365">
-            <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Демонстрационные%20площадки%20RMG%20365" data-reveal>
+            <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Демонстрационные%20площадки%20RMG%20365" data-contact-trigger data-reveal>
               <span class="resource-code">01 / DEMO</span>
-              <strong>Демонстрационные площадки</strong>
-              <p>Запросить доступ к рабочим сценариям продуктов.</p>
+              <strong>Демонстрация решений</strong>
+              <p>Запросить доступ к площадке миграции; демо других решений — по запросу.</p>
               <i aria-hidden="true">&#8599;</i>
             </a>
-            <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Сертификаты%20RMG%20365" data-reveal>
+            <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Подтверждающие%20документы%20RMG%20365" data-reveal>
               <span class="resource-code">02 / DOCS</span>
-              <strong>Сертификаты</strong>
-              <p>Получить актуальный комплект подтверждающих документов.</p>
+              <strong>Подтверждающие документы</strong>
+              <p>Запросить перечень документов, области действия и сроки их актуальности.</p>
               <i aria-hidden="true">&#8599;</i>
             </a>
             <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Лицензия%20RMG%20365" data-reveal>
@@ -2980,7 +3224,7 @@ a.resource-item:focus-visible > i {
             <a class="resource-item" href="service?tab=support#services" data-reveal>
               <span class="resource-code">04 / HELP</span>
               <strong>Поддержка</strong>
-              <p>Обратиться по действующей системе или продукту.</p>
+              <p>Перейти в клиентский портал; состав услуг и SLA определяются договором.</p>
               <i aria-hidden="true">&#8599;</i>
             </a>
             <a class="resource-item" href="service?tab=knowledge#services" data-reveal>
@@ -3004,15 +3248,15 @@ a.resource-item:focus-visible > i {
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="contact-line" aria-hidden="true"></div>
         <div class="contact-content" data-reveal>
-          <p class="eyebrow">Начать с демонстрации</p>
-          <h2 id="contact-title">Покажем продукт на вашей задаче</h2>
+          <p class="eyebrow">Запросить формат демонстрации</p>
+          <h2 id="contact-title">Обсудить задачу и доступные сценарии</h2>
           <p>
-            Опишите текущую систему и желаемый результат. Команда RMG 365 предложит подходящий продукт,
-            состав интеграции и следующий шаг.
+            Опишите текущую систему и желаемый результат. Команда свяжется, чтобы согласовать формат
+            демонстрации, проверить совместимость и обсудить состав решения.
           </p>
           <div class="contact-actions">
-            <a class="button button-light" href="mailto:info@randmgroup.ru?subject=Демонстрация%20RMG%20365">
-              <span>info@randmgroup.ru</span>
+            <a class="button button-light" href="mailto:info@randmgroup.ru?subject=Демонстрация%20RMG%20365" data-contact-trigger>
+              <span>Запросить демонстрацию</span>
               <span aria-hidden="true">&#8599;</span>
             </a>
             <a class="contact-phone" href="tel:+74995798622">+7 499 579 86 22</a>
@@ -3022,14 +3266,77 @@ a.resource-item:focus-visible > i {
       </section>
     </main>
 
+    <div class="contact-modal" data-contact-modal hidden>
+      <button class="contact-modal__backdrop" type="button" aria-label="Закрыть форму" data-contact-close></button>
+      <section
+        class="contact-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+        aria-describedby="contact-modal-intro"
+        tabindex="-1"
+        data-contact-dialog
+      >
+        <button class="contact-modal__close" type="button" aria-label="Закрыть форму" data-contact-close>&times;</button>
+        <p class="contact-modal__kicker">RMG 365 / Обратная связь</p>
+        <h2 id="contact-modal-title">Обсудить задачу</h2>
+        <p class="contact-modal__intro" id="contact-modal-intro">
+          Подготовим текст письма для команды R&amp;M Group. Сайт не отправляет введенные данные на сервер.
+        </p>
+
+        <form
+          class="contact-form"
+          action="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365"
+          method="post"
+          enctype="text/plain"
+          accept-charset="UTF-8"
+          data-contact-form
+        >
+          <label class="contact-form__field">
+            <span>Имя (обязательно)</span>
+            <input type="text" name="name" autocomplete="name" maxlength="120" required>
+          </label>
+          <label class="contact-form__field">
+            <span>Компания (необязательно)</span>
+            <input type="text" name="company" autocomplete="organization" maxlength="160">
+          </label>
+          <label class="contact-form__field contact-form__field--wide">
+            <span>Рабочая почта (обязательно)</span>
+            <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+          </label>
+          <label class="contact-form__field contact-form__field--wide">
+            <span>Контекст задачи (обязательно)</span>
+            <textarea name="context" rows="5" maxlength="3000" required></textarea>
+          </label>
+          <label class="contact-form__consent">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span>Согласен на обработку указанных данных ООО «Технологии Современного Управления» (ООО «ТехСУ») только для ответа на обращение</span>
+          </label>
+          <div class="contact-form__actions">
+            <button class="button button-primary contact-form__submit" type="submit">
+              <span>Подготовить письмо</span>
+              <span aria-hidden="true">&#8599;</span>
+            </button>
+            <a class="contact-form__mail" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365">Открыть почту вручную</a>
+          </div>
+          <p class="contact-form__note">После подготовки откроется почтовое приложение без текста письма в адресной строке. Вставьте скопированный черновик в письмо.</p>
+          <p class="contact-form__status" role="status" aria-live="polite" data-contact-status></p>
+          <div class="contact-form__draft-wrap" data-contact-draft-wrap hidden>
+            <label for="contact-form-draft">Черновик обращения</label>
+            <textarea class="contact-form__draft" id="contact-form-draft" rows="8" readonly data-contact-draft></textarea>
+          </div>
+        </form>
+      </section>
+    </div>
+
     <footer class="site-footer">
       <div class="footer-inner">
         <a class="footer-brand" href="#top" aria-label="RMG 365, наверх">
           <img src="data:image/jpeg;base64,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" alt="R&amp;M Group">
         </a>
         <div class="footer-copy">
-          <p>RMG 365 - продуктовый контур экосистемы R&amp;M Group.</p>
-          <small>Бренд ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.</small>
+          <p>RMG 365 — линейка решений R&amp;M Group Alliance.</p>
+          <small>Правообладатель продуктов IEE — ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.</small>
         </div>
         <div class="footer-links">
           <a href="">Компания</a>
@@ -3037,7 +3344,7 @@ a.resource-item:focus-visible > i {
           <a href="service?tab=knowledge#services">Знания</a>
           <a href="service?tab=support#services">Поддержка</a>
         </div>
-        <small class="footer-copyright">© 2026 ООО «ТехСУ»</small>
+        <small class="footer-copyright">ООО «ТехСУ» · 2026</small>
       </div>
     </footer>
     <script>
@@ -3174,6 +3481,114 @@ a.resource-item:focus-visible > i {
 
     sections.forEach((section) => sectionObserver.observe(section));
   }
+
+  const contactModal = document.querySelector("[data-contact-modal]");
+  const contactDialog = contactModal?.querySelector("[data-contact-dialog]");
+  const contactForm = contactModal?.querySelector("[data-contact-form]");
+  const contactStatus = contactModal?.querySelector("[data-contact-status]");
+  const contactDraft = contactModal?.querySelector("[data-contact-draft]");
+  const contactDraftWrap = contactModal?.querySelector("[data-contact-draft-wrap]");
+  const contactMailHref = "mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365";
+  let contactOpener = null;
+
+  const closeContactModal = () => {
+    if (!contactModal || contactModal.hidden) return;
+    contactModal.hidden = true;
+    document.body.classList.remove("contact-modal-open");
+    contactForm?.reset();
+    if (contactStatus) contactStatus.textContent = "";
+    if (contactDraft) contactDraft.value = "";
+    if (contactDraftWrap) contactDraftWrap.hidden = true;
+    contactOpener?.focus();
+    contactOpener = null;
+  };
+
+  const openContactModal = (opener) => {
+    if (!contactModal) return;
+    closeMenu();
+    contactOpener = opener;
+    contactModal.hidden = false;
+    document.body.classList.add("contact-modal-open");
+    window.requestAnimationFrame(() => {
+      const firstField = contactForm?.querySelector("input:not([type='checkbox'])");
+      (firstField || contactDialog)?.focus();
+    });
+  };
+
+  document.querySelectorAll("[data-contact-trigger]").forEach((opener) => {
+    opener.addEventListener("click", (event) => {
+      event.preventDefault();
+      openContactModal(opener);
+    });
+  });
+
+  contactModal?.querySelectorAll("[data-contact-close]").forEach((closer) => {
+    closer.addEventListener("click", closeContactModal);
+  });
+
+  contactModal?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeContactModal();
+      return;
+    }
+
+    if (event.key !== "Tab" || !contactDialog) return;
+    const focusable = [...contactDialog.querySelectorAll(
+      "a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"
+    )].filter((element) => element.getClientRects().length > 0);
+
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  contactForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const company = String(data.get("company") || "").trim();
+    const draft = [
+      "Обращение с лендинга RMG 365",
+      "",
+      `Имя: ${String(data.get("name") || "").trim()}`,
+      `Компания: ${company || "не указана"}`,
+      `Рабочая почта: ${String(data.get("email") || "").trim()}`,
+      "",
+      "Контекст задачи:",
+      String(data.get("context") || "").trim()
+    ].join("\n");
+
+    if (contactDraft) contactDraft.value = draft;
+    if (contactDraftWrap) contactDraftWrap.hidden = false;
+
+    let copied = false;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API is unavailable");
+      await navigator.clipboard.writeText(draft);
+      copied = true;
+    } catch {
+      contactDraft?.focus();
+      contactDraft?.select();
+    }
+
+    if (contactStatus) {
+      contactStatus.textContent = copied
+        ? "Черновик скопирован. Открываем почтовое приложение — вставьте текст в письмо."
+        : "Автоматическое копирование недоступно. Черновик показан и выделен ниже; скопируйте его в открывшееся письмо.";
+    }
+
+    window.setTimeout(() => {
+      window.location.href = contactMailHref;
+    }, 180);
+  });
 
   const hero = document.querySelector(".hero");
 
