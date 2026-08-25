@@ -637,6 +637,7 @@ h3 {
 
 .hero-map {
   position: absolute;
+  overflow: hidden;
   top: 50%;
   right: 0;
   width: 520px;
@@ -3258,7 +3259,17 @@ h3 {
   }
 }
 
-    </style>
+    
+
+/* client-revision-2026-08-25 */
+.footer-legal { display: inline; line-height: 1.55; }
+.footer-legal a,
+.contact-consent a,
+.contact-form__consent a,
+.form-consent a,
+.feedback-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+</style>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -3271,7 +3282,7 @@ h3 {
           <span>Направления R&amp;M</span>
         </a>
         <nav class="network-links" aria-label="Направления R&amp;M Group">
-          <a href="/randmgroup-ecosystem-preview/">Компания</a>
+          <a href="/randmgroup-ecosystem-preview/">R&amp;M Group</a>
           <a href="/randmgroup-ecosystem-preview/rmg365">RMG 365</a>
           <a href="#top" aria-current="page">Mnemos 2.0</a>
           <a href="/randmgroup-ecosystem-preview/service?tab=knowledge#services">Знания</a>
@@ -3650,7 +3661,7 @@ h3 {
             </label>
             <label class="form-consent">
               <input type="checkbox" data-field="consent" required>
-              <span>Я согласен передать указанные данные ООО «ТехСУ» только для ответа на это обращение.</span>
+              <span>Я согласен передать указанные данные ООО «ТехСУ» только для ответа на это обращение; я ознакомился с <a href="/randmgroup-ecosystem-preview/privacy">политикой конфиденциальности</a>.</span>
             </label>
             <button class="button button-form" type="submit">
               <span>Подготовить письмо</span>
@@ -3717,7 +3728,7 @@ h3 {
           </label>
           <label class="form-consent">
             <input type="checkbox" data-field="consent" required>
-            <span>Я согласен передать указанные данные ООО «ТехСУ» только для ответа на это обращение.</span>
+            <span>Я согласен передать указанные данные ООО «ТехСУ» только для ответа на это обращение; я ознакомился с <a href="/randmgroup-ecosystem-preview/privacy">политикой конфиденциальности</a>.</span>
           </label>
           <button class="button button-form" type="submit">
             <span>Подготовить письмо</span>
@@ -3745,10 +3756,10 @@ h3 {
         </a>
         <div class="footer-copy">
           <p>Mnemos 2.0. Разрабатываемое AI-направление R&amp;M Group.</p>
-          <small>Оператор страницы - ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.</small>
+          <small>Оператор страницы - ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.<br><span class="footer-legal">Информация на сайте предназначена для юридических лиц и не является информацией, предназначенной для публичного ознакомления потребителей. <a href="/randmgroup-ecosystem-preview/privacy">Политика конфиденциальности</a>.</span></small>
         </div>
         <div class="footer-links">
-          <a href="/randmgroup-ecosystem-preview/">Компания</a>
+          <a href="/randmgroup-ecosystem-preview/">R&amp;M Group</a>
           <a href="/randmgroup-ecosystem-preview/rmg365">RMG 365</a>
           <a href="/randmgroup-ecosystem-preview/service?tab=knowledge#services">Знания</a>
           <a href="/randmgroup-ecosystem-preview/service?tab=support#services">Поддержка</a>

@@ -2869,7 +2869,17 @@ a.resource-item:focus-visible > p {
   }
 }
 
-    </style>
+    
+
+/* client-revision-2026-08-25 */
+.footer-legal { display: inline; line-height: 1.55; }
+.footer-legal a,
+.contact-consent a,
+.contact-form__consent a,
+.form-consent a,
+.feedback-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+</style>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -2882,7 +2892,7 @@ a.resource-item:focus-visible > p {
           <span>Направления R&amp;M</span>
         </a>
         <nav class="network-links" aria-label="Направления R&amp;M Group">
-          <a href="/randmgroup-ecosystem-preview/">Компания</a>
+          <a href="/randmgroup-ecosystem-preview/">R&amp;M Group</a>
           <a href="#top" aria-current="page">RMG 365</a>
           <a href="/randmgroup-ecosystem-preview/mnemos">Mnemos 2.0</a>
           <a href="/randmgroup-ecosystem-preview/service?tab=knowledge#services">Знания</a>
@@ -2907,7 +2917,7 @@ a.resource-item:focus-visible > p {
         <nav class="main-nav" id="main-nav" aria-label="Разделы сайта RMG 365">
           <a href="#products">Продукты</a>
           <a href="#migration">Миграция</a>
-          <a href="#pricing">IEE 365</a>
+          <a href="/randmgroup-ecosystem-preview/rmg365/prices">Цены</a>
           <a href="#infocenter">Инфоцентр</a>
           <a class="mobile-contact" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>Запросить демо</a>
         </nav>
@@ -3187,59 +3197,28 @@ a.resource-item:focus-visible > p {
               <li><span>Dev Tools</span><strong>Компонент бесплатный; поддержка и работы — по отдельным условиям</strong></li>
               <li><span>Цены</span><strong>НДС и срок действия цен уточняются в коммерческом предложении</strong></li>
             </ul>
-            <a class="text-link text-link-light" href="mailto:info@randmgroup.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20RMG%20365" data-contact-trigger>Запросить расчет и состав решения <span aria-hidden="true">&#8594;</span></a>
+            <a class="text-link text-link-light" href="/randmgroup-ecosystem-preview/rmg365/prices">Открыть полный прайс <span aria-hidden="true">&#8594;</span></a>
           </aside>
         </div>
       </section>
 
+      
+      
       <section class="infocenter" id="infocenter" aria-labelledby="infocenter-title">
         <div class="infocenter-inner">
           <div class="infocenter-heading" data-reveal>
             <div class="section-marker"><span>04</span> Инфоцентр</div>
             <p class="eyebrow">Материалы и доступ</p>
-            <h2 id="infocenter-title">Все необходимое для оценки, запуска и работы</h2>
-            <p>Демонстрации, документы и поддержка собраны в одном продуктовом контуре.</p>
+            <h2 id="infocenter-title">Каждый материал на своей странице</h2>
+            <p>Демонстрации, документы и сервисные ресурсы доступны без длинных раскрывающихся блоков.</p>
           </div>
-
           <div class="resource-list" aria-label="Ресурсы RMG 365">
-            <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Демонстрационные%20площадки%20RMG%20365" data-contact-trigger data-reveal>
-              <span class="resource-code">01 / DEMO</span>
-              <strong>Демонстрация решений</strong>
-              <p>Запросить доступ к площадке миграции; демо других решений — по запросу.</p>
-              <i aria-hidden="true">&#8599;</i>
-            </a>
-            <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Подтверждающие%20документы%20RMG%20365" data-reveal>
-              <span class="resource-code">02 / DOCS</span>
-              <strong>Подтверждающие документы</strong>
-              <p>Запросить перечень документов, области действия и сроки их актуальности.</p>
-              <i aria-hidden="true">&#8599;</i>
-            </a>
-            <a class="resource-item" href="mailto:info@randmgroup.ru?subject=Лицензия%20RMG%20365" data-reveal>
-              <span class="resource-code">03 / LIC</span>
-              <strong>Лицензия</strong>
-              <p>Уточнить условия использования и поставки продуктов.</p>
-              <i aria-hidden="true">&#8599;</i>
-            </a>
-            <a class="resource-item" href="/randmgroup-ecosystem-preview/service?tab=support#services" data-reveal>
-              <span class="resource-code">04 / HELP</span>
-              <strong>Поддержка</strong>
-              <p>Перейти в клиентский портал; состав услуг и SLA определяются договором.</p>
-              <i aria-hidden="true">&#8599;</i>
-            </a>
-            <a class="resource-item" href="/randmgroup-ecosystem-preview/service?tab=knowledge#services" data-reveal>
-              <span class="resource-code">05 / KB</span>
-              <strong>База знаний</strong>
-              <p>Инструкции и материалы для пользователей и команды.</p>
-              <i aria-hidden="true">&#8599;</i>
-            </a>
-            <div class="resource-item resource-links" data-reveal>
-              <span class="resource-code">06 / LINKS</span>
-              <strong>Полезные ссылки</strong>
-              <p>
-                <a href="https://www.elma365.ru/">ELMA365 <span aria-hidden="true">&#8599;</span></a>
-                <a href="/randmgroup-ecosystem-preview/">R&amp;M Group <span aria-hidden="true">&#8599;</span></a>
-              </p>
-            </div>
+            <a class="resource-item" href="/randmgroup-ecosystem-preview/rmg365/info/demo" data-reveal><span class="resource-code">01 / DEMO</span><strong>Демонстрационные площадки</strong><p>Доступ к контурам миграции ELMA4 и ELMA365.</p><i aria-hidden="true">&#8599;</i></a>
+            <a class="resource-item" href="/randmgroup-ecosystem-preview/rmg365/info/certificates" data-reveal><span class="resource-code">02 / CERT</span><strong>Сертификаты</strong><p>Комплект из девяти документов по компетенциям ELMA365.</p><i aria-hidden="true">&#8599;</i></a>
+            <a class="resource-item" href="/randmgroup-ecosystem-preview/rmg365/info/license" data-reveal><span class="resource-code">03 / LIC</span><strong>Лицензионное соглашение</strong><p>Условия использования программных продуктов IEE.</p><i aria-hidden="true">&#8599;</i></a>
+            <a class="resource-item" href="/randmgroup-ecosystem-preview/rmg365/info/support" data-reveal><span class="resource-code">04 / HELP</span><strong>Портал поддержки</strong><p>Маршрут для действующих клиентов и обращений.</p><i aria-hidden="true">&#8599;</i></a>
+            <a class="resource-item" href="/randmgroup-ecosystem-preview/rmg365/info/knowledge" data-reveal><span class="resource-code">05 / KB</span><strong>База знаний</strong><p>Инструкции, обновление, активация и технические материалы.</p><i aria-hidden="true">&#8599;</i></a>
+            <a class="resource-item" href="/randmgroup-ecosystem-preview/rmg365/info/links" data-reveal><span class="resource-code">06 / LINKS</span><strong>Полезные ресурсы</strong><p>Сообщества и информация о последнем On-Premises-релизе.</p><i aria-hidden="true">&#8599;</i></a>
           </div>
         </div>
       </section>
@@ -3309,7 +3288,7 @@ a.resource-item:focus-visible > p {
           </label>
           <label class="contact-form__consent">
             <input type="checkbox" name="consent" value="yes" required>
-            <span>Согласен на обработку указанных данных ООО «Технологии Современного Управления» (ООО «ТехСУ») только для ответа на обращение</span>
+            <span>Согласен на обработку указанных данных ООО «Технологии Современного Управления» (ООО «ТехСУ») только для ответа на обращение; я ознакомился с <a href="/randmgroup-ecosystem-preview/privacy">политикой конфиденциальности</a>.</span>
           </label>
           <div class="contact-form__actions">
             <button class="button button-primary contact-form__submit" type="submit">
@@ -3335,10 +3314,10 @@ a.resource-item:focus-visible > p {
         </a>
         <div class="footer-copy">
           <p>RMG 365 — линейка решений R&amp;M Group Alliance.</p>
-          <small>Правообладатель продуктов IEE — ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.</small>
+          <small>Правообладатель продуктов IEE — ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.<br><span class="footer-legal">Информация на сайте предназначена для юридических лиц и не является информацией, предназначенной для публичного ознакомления потребителей. <a href="/randmgroup-ecosystem-preview/privacy">Политика конфиденциальности</a>.</span></small>
         </div>
         <div class="footer-links">
-          <a href="/randmgroup-ecosystem-preview/">Компания</a>
+          <a href="/randmgroup-ecosystem-preview/">R&amp;M Group</a>
           <a href="/randmgroup-ecosystem-preview/mnemos">Mnemos 2.0</a>
           <a href="/randmgroup-ecosystem-preview/service?tab=knowledge#services">Знания</a>
           <a href="/randmgroup-ecosystem-preview/service?tab=support#services">Поддержка</a>

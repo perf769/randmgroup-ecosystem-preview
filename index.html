@@ -3307,7 +3307,40 @@ h3 {
   }
 }
 
-    </style>
+    
+
+/* client-revision-2026-08-25 */
+.footer-legal { display: inline; line-height: 1.55; }
+.footer-legal a,
+.contact-consent a,
+.contact-form__consent a,
+.form-consent a,
+.feedback-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.client-materials { background: #edf3f5; color: #07151d; }
+.client-materials__inner { width: min(1380px, calc(100% - 64px)); margin: 0 auto; padding: 104px 0; }
+.client-materials__head { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 18px 64px; align-items: end; }
+.client-materials__head .eyebrow { grid-column: 1 / -1; }
+.client-materials__head h2 { margin: 0; max-width: 760px; font-size: clamp(36px, 4.3vw, 64px); line-height: .98; }
+.client-materials__head > p:last-child { margin: 0; max-width: 570px; color: #587080; font-size: 17px; }
+.client-materials__grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border-top: 1px solid #aac0c8; border-left: 1px solid #aac0c8; }
+.client-materials__grid > a { position: relative; min-height: 270px; padding: 28px; border-right: 1px solid #aac0c8; border-bottom: 1px solid #aac0c8; color: inherit; text-decoration: none; transition: color 180ms ease, background 180ms ease; }
+.client-materials__grid > a:hover { z-index: 1; color: white; background: #086f99; }
+.client-materials__grid span { display: block; margin-bottom: 36px; color: #086f99; font-size: 11px; font-weight: 800; }
+.client-materials__grid > a:hover span { color: #8be7ef; }
+.client-materials__grid strong { display: block; max-width: 240px; font-size: 24px; line-height: 1.08; }
+.client-materials__grid p { margin: 18px 0 0; color: #587080; font-size: 14px; line-height: 1.6; }
+.client-materials__grid > a:hover p { color: rgba(255,255,255,.78); }
+.client-materials__grid i { position: absolute; right: 24px; bottom: 22px; font-size: 22px; font-style: normal; }
+.contact-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; max-width: 1120px; margin-top: 42px; background: rgba(255,255,255,.2); }
+.contact-details > div { min-height: 150px; padding: 22px; background: #086f99; }
+.contact-details span { display: block; margin-bottom: 14px; color: rgba(255,255,255,.62); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.contact-details a { display: block; width: fit-content; margin: 7px 0; color: white; font-weight: 700; }
+.contact-details p { margin: 7px 0; color: rgba(255,255,255,.8); font-size: 13px; line-height: 1.5; }
+@media (max-width: 980px) { .client-materials__head { grid-template-columns: 1fr; } .client-materials__grid { grid-template-columns: repeat(2, 1fr); } .contact-details { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .client-materials__inner { width: min(100% - 36px, 1380px); padding: 72px 0; } .client-materials__grid { grid-template-columns: 1fr; } }
+
+</style>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -3320,7 +3353,7 @@ h3 {
           <span>Направления R&amp;M</span>
         </a>
         <nav class="network-links" aria-label="Разделы R&amp;M Group">
-          <a href="/randmgroup-ecosystem-preview/" aria-current="page">Компания</a>
+          <a href="/randmgroup-ecosystem-preview/" aria-current="page">R&amp;M Group</a>
           <a href="/randmgroup-ecosystem-preview/rmg365">RMG 365</a>
           <a href="/randmgroup-ecosystem-preview/mnemos">Mnemos 2.0</a>
           <a href="/randmgroup-ecosystem-preview/service?tab=knowledge#services">Знания</a>
@@ -3346,6 +3379,7 @@ h3 {
           <a href="#solutions">Продукты</a>
           <a href="#ai">AI-направление</a>
           <a href="#expertise">Как работаем</a>
+          <a href="/randmgroup-ecosystem-preview/prices">Цены</a>
           <a class="mobile-contact" href="#contact">Контакты</a>
         </nav>
 
@@ -3652,6 +3686,21 @@ h3 {
           </article>
         </div>
       </section>
+      <section class="client-materials" id="materials" aria-labelledby="materials-title">
+        <div class="client-materials__inner">
+          <div class="client-materials__head" data-reveal>
+            <p class="eyebrow">Документы и условия</p>
+            <h2 id="materials-title">Цены, лицензии и подтверждающие материалы</h2>
+            <p>Собрали рабочие тарифы, продуктовые условия и документы в отдельных страницах, чтобы их можно было оценить до обращения.</p>
+          </div>
+          <div class="client-materials__grid">
+            <a href="/randmgroup-ecosystem-preview/prices" data-reveal><span>01 / PRICE</span><strong>Цены и тарифы</strong><p>Работы и услуги, IEE 3/4, ссылки на актуальные прайсы ELMA365.</p><i aria-hidden="true">&#8599;</i></a>
+            <a href="/randmgroup-ecosystem-preview/rmg365/prices" data-reveal><span>02 / RMG 365</span><strong>Продукты и цены RMG 365</strong><p>Решения ELMA365, интеграционные контуры и пакеты работ.</p><i aria-hidden="true">&#8599;</i></a>
+            <a href="/randmgroup-ecosystem-preview/rmg365/info/certificates" data-reveal><span>03 / CERT</span><strong>Сертификаты</strong><p>Девять подтверждающих документов по компетенциям ELMA365.</p><i aria-hidden="true">&#8599;</i></a>
+            <a href="/randmgroup-ecosystem-preview/rmg365/info/license" data-reveal><span>04 / LIC</span><strong>Лицензионное соглашение</strong><p>Условия использования программных продуктов IEE.</p><i aria-hidden="true">&#8599;</i></a>
+          </div>
+        </div>
+      </section>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="contact-line" aria-hidden="true"></div>
@@ -3669,6 +3718,12 @@ h3 {
             </a>
             <a class="contact-phone" href="tel:+74995798622">+7 499 579 86 22</a>
           </div>
+        
+          <div class="contact-details" aria-label="Контактные данные и реквизиты">
+            <div><span>Альянс R&amp;M Group</span><a href="mailto:info@randmgroup.ru">info@randmgroup.ru</a><a href="tel:+74995798622">+7 499 579 86 22</a></div>
+            <div><span>ООО «Технологии Современного Управления»</span><p>ИНН 7725719282 · КПП 772101001 · ОГРН 1117746227807</p><p>Аккредитация Минцифры РФ № АО-20221027-9509125920-3 от 23.11.2022</p></div>
+            <div><span>ИП Пушкарев Алексей Викторович</span><p>ИНН 723001770070</p></div>
+          </div>
         </div>
         <div class="contact-mark" aria-hidden="true">R&amp;M</div>
       </section>
@@ -3681,7 +3736,7 @@ h3 {
         </a>
         <div class="footer-copy">
           <p>R&amp;M Group Alliance. Продуктовые и сервисные направления для автоматизации бизнеса.</p>
-          <small>Оператор сайта — ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.</small>
+          <small>Оператор сайта — ООО «Технологии Современного Управления» (ООО «ТехСУ»), ОГРН 1117746227807, ИНН 7725719282.<br><span class="footer-legal">Информация на сайте предназначена для юридических лиц и не является информацией, предназначенной для публичного ознакомления потребителей. <a href="/randmgroup-ecosystem-preview/privacy">Политика конфиденциальности</a>.</span></small>
         </div>
         <div class="footer-links">
           <a href="/randmgroup-ecosystem-preview/rmg365">RMG 365</a>
@@ -3736,7 +3791,7 @@ h3 {
           </label>
           <label class="contact-consent">
             <input type="checkbox" name="consent" required>
-            <span>Я согласен передать указанные данные ООО «Технологии Современного Управления» для ответа на обращение *</span>
+            <span>Я согласен передать указанные данные ООО «Технологии Современного Управления» для ответа на обращение *; я ознакомился с <a href="/randmgroup-ecosystem-preview/privacy">политикой конфиденциальности</a>.</span>
           </label>
           <div class="contact-form__actions">
             <button class="button button-primary" type="submit">Подготовить письмо</button>
