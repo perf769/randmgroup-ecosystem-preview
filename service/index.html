@@ -414,7 +414,7 @@ img { display: block; max-width: 100%; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
-    
+
 
 /* client-revision-2026-08-25 */
 .footer-legal { display: inline; line-height: 1.55; }
@@ -423,6 +423,86 @@ img { display: block; max-width: 100%; }
 .contact-form__consent a,
 .form-consent a,
 .feedback-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+
+
+/* ecosystem-rollout-2026-08-27 */
+.ecosystem-resources {
+  scroll-margin-top: 118px;
+  border-top: 1px solid #bfd0d7;
+  border-bottom: 1px solid #bfd0d7;
+  background: #edf3f5;
+  color: #07151d;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+}
+.ecosystem-resources__inner { width: min(1380px, calc(100% - 64px)); margin: 0 auto; padding: 104px 0; }
+.ecosystem-resources__head { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 18px 64px; align-items: end; }
+.ecosystem-resources__eyebrow { grid-column: 1 / -1; margin: 0; color: #08749f; font-size: 11px; font-weight: 800; line-height: 1.2; text-transform: uppercase; }
+.ecosystem-resources__head h2 { margin: 0; max-width: 760px; color: #07151d; font-size: clamp(36px, 4.2vw, 60px); font-weight: 750; line-height: 1; letter-spacing: 0; -webkit-text-stroke: 0; }
+.ecosystem-resources__head > p:last-child { margin: 0; max-width: 590px; color: #587080; font-size: 17px; line-height: 1.65; }
+.ecosystem-resources__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid #aac0c8; border-left: 1px solid #aac0c8; }
+.ecosystem-resource { position: relative; min-width: 0; min-height: 230px; padding: 28px 68px 28px 28px; border-right: 1px solid #aac0c8; border-bottom: 1px solid #aac0c8; color: inherit; background: #fff; text-decoration: none; transition: color 180ms ease, background 180ms ease; }
+.ecosystem-resource__code { display: block; color: #08749f; font-size: 10px; font-weight: 800; line-height: 1.2; text-transform: uppercase; transition: color 180ms ease; }
+.ecosystem-resource strong { display: block; max-width: 270px; margin-top: 38px; color: #07151d; font-size: 23px; line-height: 1.1; transition: color 180ms ease; }
+.ecosystem-resource p { margin: 14px 0 0; color: #587080; font-size: 14px; line-height: 1.55; transition: color 180ms ease; }
+.ecosystem-resource__arrow { position: absolute; right: 24px; bottom: 22px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #aac0c8; border-radius: 50%; color: #08749f; font-size: 17px; line-height: 1; transition: color 180ms ease, border-color 180ms ease; }
+.ecosystem-resource:hover,
+.ecosystem-resource:focus-visible { z-index: 1; color: #fff; background: #08749f; outline: none; }
+.ecosystem-resource:hover .ecosystem-resource__code,
+.ecosystem-resource:hover strong,
+.ecosystem-resource:hover p,
+.ecosystem-resource:hover .ecosystem-resource__arrow,
+.ecosystem-resource:focus-visible .ecosystem-resource__code,
+.ecosystem-resource:focus-visible strong,
+.ecosystem-resource:focus-visible p,
+.ecosystem-resource:focus-visible .ecosystem-resource__arrow { color: #fff; }
+.ecosystem-resource:hover p,
+.ecosystem-resource:focus-visible p { color: rgba(255, 255, 255, .78); }
+.ecosystem-resource:hover .ecosystem-resource__arrow,
+.ecosystem-resource:focus-visible .ecosystem-resource__arrow { border-color: rgba(255, 255, 255, .58); }
+.ecosystem-resources__meta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 24px; border: 1px solid #aac0c8; border-top: 0; background: #dfe9ed; }
+.ecosystem-resources__meta p { margin: 0; color: #587080; font-size: 12px; line-height: 1.5; }
+.ecosystem-resources__meta a { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; color: #07151d; font-size: 12px; font-weight: 800; text-decoration: none; }
+.ecosystem-resources__meta a:hover,
+.ecosystem-resources__meta a:focus-visible { color: #08749f; }
+.site-footer .footer-links,
+.site-footer nav[aria-label="Ссылки в подвале"] { flex-wrap: wrap; justify-content: flex-end; gap: 10px 18px; }
+.site-footer .footer-links a,
+.site-footer nav[aria-label="Ссылки в подвале"] a { white-space: nowrap; }
+.infocenter { scroll-margin-top: 118px; }
+@media (max-width: 1120px) {
+  .site-footer .footer-inner { align-items: start; }
+  .site-footer .footer-links,
+  .site-footer nav[aria-label="Ссылки в подвале"] { justify-content: flex-start; }
+}
+@media (max-width: 980px) {
+  .ecosystem-resources__head { grid-template-columns: 1fr; gap: 18px; }
+  .ecosystem-resources__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .ecosystem-inner { width: 100%; gap: 12px; margin: 0; padding-left: var(--pad, 20px); overflow: hidden; }
+  .ecosystem-home { flex: 0 0 auto; white-space: nowrap; }
+  .ecosystem-links { min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; }
+  .ecosystem-links::-webkit-scrollbar { display: none; }
+  .ecosystem-links a,
+  .ecosystem-links a:nth-child(n + 4) { display: grid; flex: 0 0 auto; }
+}
+@media (max-width: 620px) {
+  .ecosystem-resources,
+  .infocenter { scroll-margin-top: 104px; }
+  .ecosystem-resources__inner { width: min(100% - 36px, 1380px); padding: 72px 0; }
+  .ecosystem-resources__head h2 { font-size: 36px; }
+  .ecosystem-resources__head > p:last-child { font-size: 15px; }
+  .ecosystem-resources__grid { grid-template-columns: 1fr; margin-top: 34px; }
+  .ecosystem-resource { min-height: 206px; }
+  .ecosystem-resources__meta { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-resource,
+  .ecosystem-resource__arrow { transition: none; }
+}
+/* /ecosystem-rollout-2026-08-27 */
 
 </style>
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -458,6 +538,7 @@ img { display: block; max-width: 100%; }
           <a href="#services">Сервисы</a>
           <a href="#knowledge">База знаний</a>
           <a href="#continuity">После запуска</a>
+          <a href="#ecosystem-resources">Материалы</a>
           <a href="#contact">Контакты</a>
         </nav>
 
@@ -606,6 +687,57 @@ img { display: block; max-width: 100%; }
           </div>
         </div>
       </section>
+      <section class="ecosystem-resources" id="ecosystem-resources" aria-labelledby="ecosystem-resources-title">
+        <div class="ecosystem-resources__inner">
+          <div class="ecosystem-resources__head reveal">
+            <p class="ecosystem-resources__eyebrow">Материалы экосистемы</p>
+            <h2 id="ecosystem-resources-title">Цены, документы и контакты в одном маршруте</h2>
+            <p>База знаний и поддержка остаются сервисным слоем, а коммерческие условия, лицензии и реквизиты доступны без перехода на исходные сайты.</p>
+          </div>
+          <div class="ecosystem-resources__grid" aria-label="Общие материалы R&amp;M Group">
+            <a class="ecosystem-resource reveal" href="/randmgroup-ecosystem-preview/prices">
+              <span class="ecosystem-resource__code">01 / PRICE</span>
+              <strong>Цены на услуги</strong>
+              <p>Работы, сопровождение, лицензии IEE 3/4 и ссылки на прайсы ELMA365.</p>
+              <span class="ecosystem-resource__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="ecosystem-resource reveal" href="/randmgroup-ecosystem-preview/rmg365/prices">
+              <span class="ecosystem-resource__code">02 / RMG 365</span>
+              <strong>Продукты и цены RMG 365</strong>
+              <p>Компоненты, интеграционные контуры и пакеты типовых работ.</p>
+              <span class="ecosystem-resource__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="ecosystem-resource reveal" href="/randmgroup-ecosystem-preview/rmg365/info">
+              <span class="ecosystem-resource__code">03 / INFO</span>
+              <strong>Инфоцентр RMG 365</strong>
+              <p>Демо, документация, поддержка, база знаний и полезные ресурсы.</p>
+              <span class="ecosystem-resource__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="ecosystem-resource reveal" href="/randmgroup-ecosystem-preview/rmg365/info/certificates">
+              <span class="ecosystem-resource__code">04 / CERT</span>
+              <strong>Сертификаты</strong>
+              <p>Подтверждающие документы по компетенциям ELMA365.</p>
+              <span class="ecosystem-resource__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="ecosystem-resource reveal" href="/randmgroup-ecosystem-preview/rmg365/info/license">
+              <span class="ecosystem-resource__code">05 / LIC</span>
+              <strong>Лицензионные условия</strong>
+              <p>Соглашение по использованию программных продуктов IEE.</p>
+              <span class="ecosystem-resource__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="ecosystem-resource reveal" href="/randmgroup-ecosystem-preview/contacts">
+              <span class="ecosystem-resource__code">06 / CONTACT</span>
+              <strong>Контакты и реквизиты</strong>
+              <p>Единый адрес обращения и юридические данные участников альянса.</p>
+              <span class="ecosystem-resource__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <div class="ecosystem-resources__meta">
+            <p>Материалы и условия предназначены для юридических лиц. Актуальность состава и стоимости подтверждается перед заказом.</p>
+            <a href="/randmgroup-ecosystem-preview/privacy">Политика конфиденциальности <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </section>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="frame contact-inner reveal">
@@ -669,10 +801,11 @@ img { display: block; max-width: 100%; }
         </a>
         <p>R&amp;M Group Alliance. Решения и сервисы для управления бизнесом.</p>
         <nav aria-label="Ссылки в подвале">
-          <a href="/randmgroup-ecosystem-preview/rmg365">RMG 365</a>
-          <a href="/randmgroup-ecosystem-preview/mnemos">Mnemos 2.0</a>
-          <a href="/randmgroup-ecosystem-preview/service?tab=knowledge#services">Знания</a>
-          <a href="/randmgroup-ecosystem-preview/service?tab=support#services">Поддержка</a>
+          <a href="/randmgroup-ecosystem-preview/prices">Цены R&amp;M</a>
+          <a href="/randmgroup-ecosystem-preview/rmg365/prices">Цены RMG 365</a>
+          <a href="/randmgroup-ecosystem-preview/rmg365/info">Инфоцентр</a>
+          <a href="/randmgroup-ecosystem-preview/contacts">Контакты</a>
+          <a href="/randmgroup-ecosystem-preview/privacy">Политика</a>
         </nav>
         <small>ООО «Технологии Современного Управления» (ООО «ТехСУ»), ИНН 7725719282 · <span data-year>2026</span><br><span class="footer-legal">Информация на сайте предназначена для юридических лиц и не является информацией, предназначенной для публичного ознакомления потребителей. <a href="/randmgroup-ecosystem-preview/privacy">Политика конфиденциальности</a>.</span></small>
       </div>
